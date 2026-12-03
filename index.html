@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAETERJ-Campos – Faculdade de Educação Tecnológica do Estado do Rio de Janeiro</title>
+<style>
+:root{
+  --roxo:#4b2e83; --roxo-esc:#2e1f66; --marinho:#0a2342; --azul:#0b5fa5; --dourado:#f2a900;
+  --bg:#f5f6fa; --card:#fff; --texto:#1c2233; --suave:#5b6478; --borda:#dfe3ee;
+  --grad:linear-gradient(160deg,var(--roxo),var(--marinho));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--texto);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--azul)}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+
+/* Cabeçalho: logos na mesma linha + menu */
+header.topo{background:#fff;border-bottom:4px solid var(--dourado);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(10,35,66,.1)}
+.marca-linha{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
+.logo img{height:56px;width:auto}
+.parceiros{display:flex;align-items:center;gap:.9rem;margin-left:auto}
+.parceiros img{height:50px;width:auto}
+/* Troque os <span class="ph"> por <img src="..."> com os logos oficiais */
+.ph{display:inline-flex;align-items:center;justify-content:center;min-width:96px;height:44px;padding:0 .7rem;border:1px dashed #aab2c8;border-radius:6px;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--suave);background:#f7f8fc;text-align:center;line-height:1.1}
+nav{background:var(--grad)}
+nav ul{list-style:none;display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+nav a,.sub-btn{display:block;padding:.7rem .9rem;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;background:none;border:0;cursor:pointer;font-family:inherit;border-radius:6px}
+nav a:hover,.sub-btn:hover{background:rgba(255,255,255,.16)}
+nav a.ativo,.sub-btn.ativo{background:var(--dourado);color:var(--marinho)}
+.tem-sub{position:relative}
+.sub-btn::after{content:" ▾"}
+.sub{position:absolute;top:100%;left:0;min-width:280px;background:#fff;border:1px solid var(--borda);border-radius:8px;box-shadow:0 10px 24px rgba(10,35,66,.2);padding:.35rem;display:none;flex-direction:column;z-index:60}
+.sub a{color:var(--marinho)}
+.sub a:hover{background:#eceaf6}
+.sub a.ativo{background:var(--roxo);color:#fff}
+.tem-sub:hover .sub,.tem-sub.aberto .sub{display:flex}
+.hamb{display:none;background:var(--grad);color:#fff;border:0;border-radius:8px;padding:.55rem .8rem;font-size:1.2rem;cursor:pointer}
+
+/* Seções (páginas) */
+.pagina{display:none;animation:ent .25s ease}
+.pagina.ativa{display:block}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:var(--grad);color:#fff;padding:4rem 0}
+.hero h1{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.15;max-width:760px}
+.hero p{max-width:680px;margin:1rem 0 1.5rem;opacity:.92;font-size:1.1rem}
+.btn{display:inline-block;background:var(--dourado);color:var(--marinho);padding:.75rem 1.3rem;border-radius:8px;font-weight:700;text-decoration:none}
+.btn.sec{background:transparent;color:#fff;border:2px solid #fff;margin-left:.5rem}
+.titulo-pg{background:var(--grad);color:#fff;padding:2.2rem 0}
+.titulo-pg h1{font-size:clamp(1.5rem,3vw,2.1rem)}
+section.bloco{padding:2.5rem 0}
+h2{color:var(--roxo-esc);margin-bottom:.8rem;font-size:1.5rem}
+h3{color:var(--marinho);margin-bottom:.35rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--borda);border-top:4px solid var(--roxo);border-radius:10px;padding:1.2rem}
+.card p{color:var(--suave);font-size:.95rem}
+.num{font-size:2.2rem;font-weight:800;color:var(--roxo);line-height:1}
+.etapa{font-size:.75rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.05em}
+.aviso{background:#fff7e0;border-left:5px solid var(--dourado);padding:1rem 1.2rem;border-radius:6px;color:#5a4300}
+.mapa{border:0;width:100%;height:380px;border-radius:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+footer{background:var(--marinho);color:#cfd6e6;padding:2rem 0;margin-top:2rem;font-size:.9rem}
+footer a{color:#fff}
+
+/* Novos componentes */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.1rem;margin-top:1rem}
+.periodo{background:#fff;border:1px solid var(--borda);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.periodo header{background:var(--grad);color:#fff;padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:baseline}
+.periodo header strong{font-size:1.1rem}
+.periodo ul{list-style:none;padding:.4rem 1rem}
+.periodo li{display:flex;justify-content:space-between;gap:.8rem;padding:.35rem 0;border-bottom:1px solid #eef0f6;font-size:.92rem}
+.periodo li b{color:var(--roxo);white-space:nowrap}
+.periodo .rod{margin-top:auto;padding:.8rem 1rem;background:#f3f1fa;font-size:.88rem;color:var(--suave)}
+.periodo .rod strong{color:var(--marinho)}
+.cert{border-top-color:var(--dourado)}
+.etapas{counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.etapas div{counter-increment:e;background:#fff;border:1px solid var(--borda);border-radius:10px;padding:1rem}
+.etapas div::before{content:"Etapa " counter(e);display:block;font-size:.75rem;font-weight:700;color:var(--azul);text-transform:uppercase;margin-bottom:.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.chips span{background:#eceaf6;color:var(--roxo-esc);border-radius:999px;padding:.25rem .75rem;font-size:.85rem}
+.emprod{width:min(560px,100%);height:auto;margin:0 auto 1rem;display:block;border-radius:14px;box-shadow:0 10px 28px rgba(10,35,66,.18)}
+.centro{text-align:center}
+.selo{display:inline-block;background:#fff7e0;border:1px solid var(--dourado);color:#5a4300;border-radius:999px;padding:.35rem 1rem;font-weight:700;font-size:.9rem;margin-bottom:.8rem}
+
+/* Documentos institucionais */
+.docs{list-style:none;display:grid;gap:.7rem;margin-top:1rem}
+.docs a{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--roxo);border-radius:10px;padding:.85rem 1rem;text-decoration:none;color:var(--marinho)}
+.docs a:hover{border-left-color:var(--dourado);box-shadow:0 4px 14px rgba(10,35,66,.1)}
+.docs .tipo{grid-row:span 2;background:var(--grad);color:#fff;border-radius:8px;padding:.45rem .6rem;font-size:.75rem;font-weight:800;letter-spacing:.04em}
+.docs .nome{font-weight:700}
+.docs small{color:var(--suave)}
+
+/* Tablet */
+@media (max-width:960px){
+  nav a,.sub-btn{padding:.6rem .6rem;font-size:.88rem}
+  .logo img{height:48px}.parceiros img{height:42px}
+  .cols{grid-template-columns:1fr}
+}
+/* Celular */
+@media (max-width:760px){
+  .hamb{display:block}
+  .logo img{height:40px}.parceiros{gap:.5rem}.parceiros img{height:34px}
+  .ph{min-width:64px;height:34px;font-size:.62rem;padding:0 .4rem}
+  nav{position:absolute;left:0;right:0;top:100%;display:none;max-height:75vh;overflow:auto;border-bottom:4px solid var(--dourado)}
+  nav.aberto{display:block}
+  nav ul{flex-direction:column;align-items:stretch;padding:.5rem 0}
+  nav a,.sub-btn{width:100%;text-align:left}
+  .sub{position:static;display:none;box-shadow:none;border:0;border-left:3px solid var(--dourado);border-radius:0;margin-left:.8rem;background:transparent;padding:0}
+  .sub a{color:#fff}.sub a:hover{background:rgba(255,255,255,.16)}.sub a.ativo{background:var(--dourado);color:var(--marinho)}
+  .tem-sub:hover .sub{display:none}
+  .tem-sub.aberto .sub{display:flex}
+  .btn.sec{margin:.6rem 0 0}
+  .hero{padding:2.5rem 0}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emprod" viewBox="0 0 600 340">
+    <defs>
+      <linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b2e83"/><stop offset="1" stop-color="#0a2342"/></linearGradient>
+      <pattern id="lis" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="40" fill="#f2a900"/><rect x="20" width="20" height="40" fill="#0a2342"/></pattern>
+    </defs>
+    <rect width="600" height="340" rx="18" fill="url(#gf)"/>
+    <circle cx="500" cy="70" r="34" fill="#f2a900" opacity=".9"/>
+    <path d="M0 270 Q150 245 300 270 T600 270 V340 H0Z" fill="#0b5fa5" opacity=".55"/>
+    <path d="M0 295 Q150 270 300 295 T600 295 V340 H0Z" fill="#0a2342" opacity=".7"/>
+    <g fill="#f2a900"><rect x="90" y="70" width="12" height="190"/><rect x="40" y="70" width="230" height="12"/><rect x="250" y="82" width="4" height="60" fill="#fff"/><rect x="232" y="140" width="40" height="26" fill="#fff"/></g>
+    <g stroke="#f2a900" stroke-width="3"><path d="M96 70 L50 70 M96 70 L180 70"/><path d="M96 82 L150 70 M96 120 L146 70 M96 160 L140 70" opacity=".6"/></g>
+    <rect x="70" y="250" width="70" height="12" fill="#fff" opacity=".8"/>
+    <rect x="330" y="205" width="70" height="42" fill="#e8553d"/><rect x="402" y="205" width="70" height="42" fill="#f2a900"/><rect x="366" y="162" width="70" height="42" fill="#fff"/>
+    <g stroke="#0a2342" stroke-width="2" opacity=".5"><path d="M345 205v42M360 205v42M417 205v42M432 205v42M381 162v42M396 162v42"/></g>
+    <rect x="0" y="0" width="600" height="14" fill="url(#lis)"/>
+    <rect x="0" y="326" width="600" height="14" fill="url(#lis)"/>
+    <text x="300" y="312" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="800" fill="#fff" letter-spacing="4">EM PRODUÇÃO</text>
+  </symbol>
+</svg>
+
+<header class="topo">
+  <div class="wrap marca-linha">
+    <a class="logo" href="#home" aria-label="FAETERJ Campos – início"><img alt="FAETERJ Campos" src="imagens/logo-faeterj-campos.png"></a>
+    <div class="parceiros">
+      <!-- Coloque os arquivos faetec.png e governo-rj.png na pasta imagens/.
+           Enquanto não existirem, aparece um espaço reservado no lugar. -->
+      <img src="imagens/faetec-tecnologia.png" alt="FAETEC" onerror="this.outerHTML='<span class=&quot;ph&quot;>FAETEC</span>'">
+      <img src="imagens/governo-do-estado-rio-de-jaeniro-logo-2048x533.png" alt="Governo do Estado do Rio de Janeiro" onerror="this.outerHTML='<span class=&quot;ph&quot;>GOVERNO<br>DO ESTADO RJ</span>'">
+    </div>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+  <nav id="menu" aria-label="Menu principal">
+    <div class="wrap">
+      <ul>
+        <li><a href="#home" data-p="home">Home</a></li>
+        <li><a href="#institucional" data-p="institucional">Institucional</a></li>
+        <li><a href="#documentos" data-p="documentos">Documentos Institucionais</a></li>
+        <li class="tem-sub">
+          <button class="sub-btn" data-pages="gestao-portuaria,producao-multimidia" aria-haspopup="true">Graduação</button>
+          <div class="sub">
+            <a href="#gestao-portuaria" data-p="gestao-portuaria">Tecnólogo em Gestão Portuária</a>
+            <a href="#producao-multimidia" data-p="producao-multimidia">Tecnólogo em Produção Multimídia</a>
+          </div>
+        </li>
+        <li><a href="#pos-graduacao" data-p="pos-graduacao">Pós-Graduação</a></li>
+        <li class="tem-sub">
+          <button class="sub-btn" data-pages="extensao-presencial,extensao-ead,atividades-extensionistas" aria-haspopup="true">Extensão</button>
+          <div class="sub">
+            <a href="#extensao-presencial" data-p="extensao-presencial">Cursos de Extensão Presencial</a>
+            <a href="#extensao-ead" data-p="extensao-ead">Cursos de Extensão EAD</a>
+            <a href="#atividades-extensionistas" data-p="atividades-extensionistas">Atividades Extensionistas</a>
+          </div>
+        </li>
+        <li><a href="#professores" data-p="professores">Professores</a></li>
+        <li><a href="#contato" data-p="contato">Localização e Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="pagina" id="home">
+  <div class="hero"><div class="wrap">
+    <h1>Faculdade de Educação Tecnológica do Estado do Rio de Janeiro</h1>
+    <p>FAETERJ-Campos: ensino superior público, gratuito e presencial, conectado às demandas do Norte Fluminense.</p>
+    <a class="btn" href="#gestao-portuaria">Conheça a Gestão Portuária</a>
+    <a class="btn sec" href="#contato">Fale conosco</a>
+  </div></div>
+  <section class="bloco"><div class="wrap">
+    <h2>Graduação</h2>
+    <div class="grade">
+      <div class="card"><h3>Tecnólogo em Gestão Portuária</h3><p>6 períodos, 3.250 horas, com 4 certificações intermediárias e extensão do 2º ao 6º período.</p><p><a href="#gestao-portuaria">Saiba mais →</a></p></div>
+    </div>
+  </div></section>
+  <section class="bloco"><div class="wrap">
+    <h2>Explore</h2>
+    <div class="grade">
+      <div class="card"><h3>Pós-Graduação</h3><p>Cursos de especialização.</p><a href="#pos-graduacao">Acessar →</a></div>
+      <div class="card"><h3>Extensão</h3><p>Cursos presenciais, cursos EAD e atividades extensionistas.</p><a href="#extensao-presencial">Presencial</a> · <a href="#extensao-ead">EAD</a> · <a href="#atividades-extensionistas">Atividades</a></div>
+      <div class="card"><h3>Professores</h3><p>Corpo docente da unidade.</p><a href="#professores">Acessar →</a></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- INSTITUCIONAL -->
+<div class="pagina" id="institucional">
+  <div class="titulo-pg"><div class="wrap"><h1>Institucional</h1></div></div>
+  <section class="bloco"><div class="wrap">
+    <h2>A FAETERJ-Campos</h2>
+    <p>A FAETERJ-Campos integra a rede da FAETEC – Fundação de Apoio à Escola Técnica do Estado do Rio de Janeiro – e oferece educação superior tecnológica pública e gratuita em Campos dos Goytacazes, no Norte Fluminense.</p>
+    <div class="aviso" style="margin-top:1rem">Conteúdo a completar: história, missão, visão, valores, organograma e documentos institucionais.</div>
+  </div></section>
+  <section class="bloco"><div class="wrap">
+    <h2>Equipe</h2>
+    <div class="grade">
+      <div class="card"><h3>Diretor Geral</h3><p>Alzimar Fernandes Gomes</p></div>
+      <div class="card"><h3>Vice-diretora</h3><p>Milena Hygino Nunes</p></div>
+      <div class="card"><h3>Coordenador Acadêmico</h3><p>Tulio Queto de Souza Pinto</p></div>
+      <div class="card"><h3>Coordenador de Extensão e Pesquisa</h3><p>Tulio Queto de Souza Pinto</p></div>
+      <div class="card"><h3>TI e Apoio Acadêmico</h3><p>Edward Miranda Linhares Junior</p></div>
+      <div class="card"><h3>Agente de Pessoal e de Patrimônio</h3><p>Jeanny Karolyne Pereira Ribeiro</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- DOCUMENTOS INSTITUCIONAIS -->
+<div class="pagina" id="documentos">
+  <div class="titulo-pg"><div class="wrap"><h1>Documentos Institucionais</h1></div></div>
+  <section class="bloco"><div class="wrap">
+    <p>Consulte aqui os documentos institucionais da FAETERJ Campos.</p>
+    <ul class="docs">
+      <!-- COMO INCLUIR UM DOCUMENTO: copie um bloco <li>...</li>, cole abaixo e altere
+           1) o caminho em href (ex.: documentos/regimento.pdf, ou um link completo https://...)
+           2) o tipo (PDF, DOC, LINK...)
+           3) o nome e a descrição/data. Para apagar um documento, remova o bloco <li>. -->
+      <li><a href="documentos/documento-1.pdf" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">Nome do documento 1</span><small>Descrição ou data (opcional)</small></a></li>
+      <li><a href="documentos/documento-2.pdf" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">Nome do documento 2</span><small>Descrição ou data (opcional)</small></a></li>
+      <li><a href="documentos/documento-3.pdf" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">Nome do documento 3</span><small>Descrição ou data (opcional)</small></a></li>
+    </ul>
+  </div></section>
+</div>
+
+<!-- GESTÃO PORTUÁRIA -->
+<div class="pagina" id="gestao-portuaria">
+  <div class="hero"><div class="wrap">
+    <h1>Curso Superior Tecnológico em Gestão Portuária</h1>
+    <p>Um Porto de Oportunidades: a resposta da FAETEC à transformação econômica do Norte Fluminense, impulsionada pelos complexos portuários e pela indústria de óleo e gás. Novo PPC: 6 períodos e 3.250 horas.</p>
+    <a class="btn" href="mailto:contato.faeterjcampos@gmail.com">Fale com a FAETERJ Campos</a>
+  </div></div>
+
+  <section class="bloco"><div class="wrap">
+    <h2>A Demanda Regional</h2>
+    <p>A região vive um crescimento acelerado com projetos de escala global, mas enfrenta escassez crítica de mão de obra qualificada.</p>
+    <div class="grade">
+      <div class="card"><h3>Super Porto do Açu</h3><p>10 berços de atracação e capacidade para navios de 220.000 toneladas.</p></div>
+      <div class="card"><h3>3+ Complexos</h3><p>Impacto direto dos portos do Açu, Macaé e Ponta Negra (RJ).</p></div>
+      <div class="card"><h3>Centro de Energia</h3><p>Proximidade das bacias de petróleo de Campos, Santos e Espírito Santo.</p></div>
+      <div class="card"><h3>A Lacuna</h3><p>Falta de profissionais com formação superior para gerenciar as novas operações portuárias.</p></div>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>O curso em números</h2>
+    <div class="grade">
+      <div class="card"><div class="num">3.250 h</div><p>Carga horária total, incluindo 50 h de atividades acadêmico-científico-culturais (AACC)</p></div>
+      <div class="card"><div class="num">6</div><p>Períodos letivos, com 49 componentes curriculares</p></div>
+      <div class="card"><div class="num">4</div><p>Certificações intermediárias ao longo do curso</p></div>
+      <div class="card"><div class="num">380 h</div><p>Em cinco Projetos de Extensão</p></div>
+      <div class="card"><div class="num">200 h</div><p>De Inglês Instrumental, em cinco níveis</p></div>
+      <div class="card"><div class="num">5</div><p>Disciplinas eletivas de 60 h, com duas cursadas</p></div>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Matriz curricular</h2>
+    <p>Progressão da base instrumental à especialização portuária, com extensão e projetos integradores presentes do 1º ao 6º período.</p>
+    <div class="pgrid">
+      <article class="periodo"><header><strong>1º período</strong><span>460 h</span></header><ul><li><span>Matemática Aplicada</span><b>60 h</b></li><li><span>Transporte e Logística</span><b>60 h</b></li><li><span>Português Instrumental</span><b>60 h</b></li><li><span>Informática Instrumental</span><b>60 h</b></li><li><span>Metodologia da Pesquisa Científica</span><b>60 h</b></li><li><span>Estudos Socioeconômicos e Culturais da Região</span><b>60 h</b></li><li><span>Inglês Instrumental I</span><b>40 h</b></li><li><span>Projeto Integrador I</span><b>60 h</b></li></ul><div class="rod"><strong>Foco:</strong> base instrumental e primeira aproximação com transporte e logística<br><strong>Saída:</strong> sem certificação</div></article>
+      <article class="periodo"><header><strong>2º período</strong><span>460 h · 920 h acumuladas</span></header><ul><li><span>Direito Empresarial</span><b>60 h</b></li><li><span>Gestão de Pessoas</span><b>60 h</b></li><li><span>Gestão de Sistemas de Informação</span><b>60 h</b></li><li><span>Administração e Planejamento Estratégicos</span><b>60 h</b></li><li><span>Gestão Ambiental e Responsabilidade Social</span><b>60 h</b></li><li><span>Estatística Aplicada</span><b>60 h</b></li><li><span>Inglês Instrumental II</span><b>40 h</b></li><li><span>Projeto de Extensão I</span><b>60 h</b></li></ul><div class="rod"><strong>Foco:</strong> gestão, direito empresarial e tecnologia da informação<br><strong>Saída:</strong> certificação de Agente Administrativo</div></article>
+      <article class="periodo"><header><strong>3º período</strong><span>520 h · 1.440 h acumuladas</span></header><ul><li><span>Gestão da Logística de Transportes Multimodais</span><b>80 h</b></li><li><span>Sistemas de Armazenagem e Movimentação de Cargas</span><b>80 h</b></li><li><span>Planejamento e Administração de Cargas</span><b>60 h</b></li><li><span>Gestão da Qualidade</span><b>60 h</b></li><li><span>Matemática Financeira</span><b>60 h</b></li><li><span>Gestão da Cadeia de Suprimentos</span><b>60 h</b></li><li><span>Inglês Instrumental III</span><b>40 h</b></li><li><span>Projeto de Extensão II</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> logística de transportes, armazenagem, qualidade e cadeia de suprimentos<br><strong>Saída:</strong> certificação de Operador de Transportes Multimodais</div></article>
+      <article class="periodo"><header><strong>4º período</strong><span>520 h · 1.960 h acumuladas</span></header><ul><li><span>Sistemática do Comércio Exterior</span><b>80 h</b></li><li><span>Logística Internacional</span><b>60 h</b></li><li><span>Operação de Terminais e Armazéns</span><b>80 h</b></li><li><span>Gestão de Custos e Tributos Portuários</span><b>60 h</b></li><li><span>TI aplicada a Operações Portuárias</span><b>60 h</b></li><li><span>Inglês Instrumental IV</span><b>40 h</b></li><li><span>Eletiva I</span><b>60 h</b></li><li><span>Projeto de Extensão III</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> comércio exterior, terminais, custos e tributos portuários<br><strong>Saída:</strong> certificação de Assistente de Comércio Exterior</div></article>
+      <article class="periodo"><header><strong>5º período</strong><span>620 h · 2.580 h acumuladas</span></header><ul><li><span>Simulação em Operações Portuárias</span><b>80 h</b></li><li><span>Desenvolvimento de Projeto em Gestão Portuária</span><b>120 h</b></li><li><span>Legislação Portuária e Aduaneira</span><b>60 h</b></li><li><span>Organização e Estrutura Portuária</span><b>60 h</b></li><li><span>Empreendedorismo e Inovação</span><b>60 h</b></li><li><span>Saúde e Segurança no Trabalho</span><b>60 h</b></li><li><span>Inglês Instrumental V</span><b>40 h</b></li><li><span>Eletiva II</span><b>60 h</b></li><li><span>Projeto de Extensão IV</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> simulação, legislação, organização portuária e projeto em gestão<br><strong>Saída:</strong> certificação de Coordenador de Operações Portuárias</div></article>
+      <article class="periodo"><header><strong>6º período</strong><span>620 h · 3.200 h acumuladas</span></header><ul><li><span>Sistema Portuário Brasileiro</span><b>60 h</b></li><li><span>Desenvolvimento de Projeto em Atuação Portuária</span><b>120 h</b></li><li><span>Terminais Especializados</span><b>80 h</b></li><li><span>Fundamentos de Marketing Internacional</span><b>60 h</b></li><li><span>Terminais Offshore e Petróleo e Gás</span><b>80 h</b></li><li><span>Apoio de Operações Portuárias</span><b>80 h</b></li><li><span>Segurança Patrimonial</span><b>60 h</b></li><li><span>Projeto de Extensão V</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> sistema portuário, terminais especializados e offshore, apoio e segurança<br><strong>Saída:</strong> diploma de Tecnólogo em Gestão Portuária (3.200 h + 50 h de AACC = 3.250 h)</div></article>
+      
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Certificações intermediárias</h2>
+    <p>Cada etapa reconhece uma formação parcial, até o diploma de tecnólogo ao final do 6º período.</p>
+    <div class="grade">
+      <div class="card cert"><div class="etapa">2º período · 920 h</div><h3>Agente Administrativo</h3><p>Base sólida em RH, finanças e logística.</p></div>
+      <div class="card cert"><div class="etapa">3º período · 1.440 h</div><h3>Operador de Transportes Multimodais</h3><p>Coordenação de embarque, transbordo e rotas.</p></div>
+      <div class="card cert"><div class="etapa">4º período · 1.960 h</div><h3>Assistente de Comércio Exterior</h3><p>Gestão de documentação de importação e exportação.</p></div>
+      <div class="card cert"><div class="etapa">5º período · 2.580 h</div><h3>Coordenador de Operações Portuárias</h3><p>Gestão estratégica e operacional de organizações portuárias.</p></div>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Extensão, projetos e eletivas</h2>
+    <div class="grade">
+      <div class="card"><h3>Prática integrada</h3><p>Projeto Integrador I: 60 h · Projetos de Extensão I a V: 380 h · Dois projetos de desenvolvimento: 120 h cada · Atividades acadêmico-científico-culturais: 50 h.</p></div>
+      <div class="card"><h3>Eletivas de 60 h</h3><div class="chips"><span>Logística Reversa e Ambiente</span><span>Gestão da Manutenção</span><span>Energias Alternativas</span><span>Língua Brasileira de Sinais</span><span>Tópicos Especiais em Gestão Portuária</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Eixos formativos</h2>
+    <div class="grade">
+      <div class="card"><h3>Formação básica e instrumental</h3><p>Matemática Aplicada, Português e Informática Instrumentais, Metodologia da Pesquisa, Estatística Aplicada e Inglês I–V.</p></div>
+      <div class="card"><h3>Gestão e negócios</h3><p>Gestão de Pessoas, Administração e Planejamento Estratégicos, Gestão da Qualidade, Matemática Financeira, Empreendedorismo e Inovação.</p></div>
+      <div class="card"><h3>Logística e cadeia de suprimentos</h3><p>Transporte e Logística, Transportes Multimodais, Armazenagem e Movimentação de Cargas, Gestão da Cadeia de Suprimentos.</p></div>
+      <div class="card"><h3>Comércio exterior e legislação</h3><p>Sistemática do Comércio Exterior, Logística Internacional, Legislação Portuária e Aduaneira, Marketing Internacional.</p></div>
+      <div class="card"><h3>Operações e sistema portuário</h3><p>Operação de Terminais e Armazéns, Organização e Estrutura Portuária, Sistema Portuário Brasileiro, Terminais Especializados, Offshore.</p></div>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Qualificação e pós-graduação</h2>
+    <div class="grade">
+      <div class="card"><h3>Cursos de qualificação</h3><p>Módulos de curta duração para demandas específicas dos portos. Temas possíveis, a validar:</p><div class="chips"><span>Operação de terminais e armazéns</span><span>Comércio exterior e despacho aduaneiro</span><span>Segurança patrimonial e proteção portuária</span><span>Saúde e segurança no trabalho portuário</span><span>Logística offshore, petróleo e gás</span><span>TI aplicada a operações portuárias</span></div></div>
+      <div class="card"><h3>Pós-graduação na área portuária</h3><p>Especialização para egressos e profissionais do setor, com foco a ser definido conforme as demandas apresentadas.</p></div>
+    </div>
+    <div class="etapas">
+      <div>Ouvir portos, terminais e operadores</div><div>Definir foco e carga horária</div><div>Ofertar cursos de qualificação</div><div>Estruturar a pós-graduação</div>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Habilidades do Nosso Aluno</h2>
+    <div class="grade">
+      <div class="card"><h3>Raciocínio Lógico e Análise de Dados</h3><p>Planilhas, pesquisas e estatísticas para organizar dados e medir desempenho.</p></div>
+      <div class="card"><h3>Gestão de Pessoas e Relacionamento</h3><p>Negociação, gestão de conflitos e equipes motivadas.</p></div>
+      <div class="card"><h3>Visão Estratégica e Inovação</h3><p>Uso de recursos para atingir objetivos e contribuir para a modernização portuária.</p></div>
+      <div class="card"><h3>Visão Global e Intermodal</h3><p>Cadeia de transportes, armazenagem e legislação alfandegária.</p></div>
+      <div class="card"><h3>Inglês Instrumental</h3><p>Comunicação no cenário logístico global.</p></div>
+      <div class="card"><h3>Agente de Mudança e Ética</h3><p>Promoção da cultura organizacional e da inovação.</p></div>
+    </div>
+  </div></section>
+  <section class="bloco"><div class="wrap">
+    <h2>Oportunidades de Parceria</h2>
+    <p>Sua empresa pode participar da formação dos futuros líderes do setor portuário.</p>
+    <div class="grade">
+      <div class="card"><h3>Talentos Qualificados</h3><p>Recrute alunos e egressos preparados para o setor.</p></div>
+      <div class="card"><h3>Pesquisa e Extensão</h3><p>Projetos para desafios específicos da sua organização.</p></div>
+      <div class="card"><h3>Capacitação</h3><p>Treinamentos customizados para sua equipe.</p></div>
+      <div class="card"><h3>Crescimento Regional</h3><p>Fortalecimento do ecossistema portuário e logístico.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- PRODUÇÃO MULTIMÍDIA -->
+<div class="pagina" id="producao-multimidia">
+  <div class="titulo-pg"><div class="wrap"><h1>Tecnólogo em Produção Multimídia</h1></div></div>
+  <section class="bloco"><div class="wrap centro">
+    <svg class="emprod" role="img" aria-label="Página em produção" viewBox="0 0 600 340"><use href="#emprod"/></svg>
+    <span class="selo">Em produção e tratativas de aprovação</span><p>O curso está em fase de produção do projeto pedagógico e em tratativas de aprovação. Em breve, mais informações.</p>
+  </div></section>
+</div>
+
+<!-- PÓS-GRADUAÇÃO -->
+<div class="pagina" id="pos-graduacao">
+  <div class="titulo-pg"><div class="wrap"><h1>Pós-Graduação</h1></div></div>
+  <section class="bloco"><div class="wrap centro">
+    <svg class="emprod" role="img" aria-label="Página em produção" viewBox="0 0 600 340"><use href="#emprod"/></svg>
+    <p>Esta página está em produção. Em breve, mais informações.</p>
+  </div></section>
+</div>
+
+<!-- EXTENSÃO -->
+<div class="pagina" id="extensao-presencial">
+  <div class="titulo-pg"><div class="wrap"><h1>Cursos de Extensão Presencial</h1></div></div>
+  <section class="bloco"><div class="wrap centro">
+    <svg class="emprod" role="img" aria-label="Página em produção" viewBox="0 0 600 340"><use href="#emprod"/></svg>
+    <p>Esta página está em produção. Em breve, mais informações.</p>
+  </div></section>
+</div>
+
+<div class="pagina" id="extensao-ead">
+  <div class="titulo-pg"><div class="wrap"><h1>Cursos de Extensão EAD</h1></div></div>
+  <section class="bloco"><div class="wrap centro">
+    <svg class="emprod" role="img" aria-label="Página em produção" viewBox="0 0 600 340"><use href="#emprod"/></svg>
+    <p>Esta página está em produção. Em breve, mais informações.</p>
+  </div></section>
+</div>
+
+<div class="pagina" id="atividades-extensionistas">
+  <div class="titulo-pg"><div class="wrap"><h1>Atividades Extensionistas</h1></div></div>
+  <section class="bloco"><div class="wrap centro">
+    <svg class="emprod" role="img" aria-label="Página em produção" viewBox="0 0 600 340"><use href="#emprod"/></svg>
+    <p>Esta página está em produção. Em breve, mais informações.</p>
+  </div></section>
+</div>
+
+<!-- PROFESSORES -->
+<div class="pagina" id="professores">
+  <div class="titulo-pg"><div class="wrap"><h1>Professores</h1></div></div>
+  <section class="bloco"><div class="wrap centro">
+    <svg class="emprod" role="img" aria-label="Página em produção" viewBox="0 0 600 340"><use href="#emprod"/></svg>
+    <p>O corpo docente será incluído em breve.</p>
+  </div></section>
+</div>
+
+<!-- CONTATO -->
+<div class="pagina" id="contato">
+  <div class="titulo-pg"><div class="wrap"><h1>Localização e Contato</h1></div></div>
+  <section class="bloco"><div class="wrap cols">
+    <div>
+      <h2>FAETERJ Campos</h2>
+      <p>Avenida Alberto Lamego, nº 712<br>Parque Califórnia<br>Campos dos Goytacazes – RJ</p>
+      <p style="margin-top:.8rem">E-mail: <a href="mailto:contato.faeterjcampos@gmail.com">contato.faeterjcampos@gmail.com</a></p>
+      <p style="margin-top:1rem"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+Alberto+Lamego+712+Parque+California+Campos+dos+Goytacazes+RJ">Abrir no Google Maps</a></p>
+    </div>
+    <iframe class="mapa" title="Mapa da FAETERJ Campos" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Avenida+Alberto+Lamego+712+Parque+California+Campos+dos+Goytacazes+RJ&output=embed"></iframe>
+  </div></section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 FAETERJ Campos – Fundação de Apoio à Escola Técnica (FAETEC) · Governo do Estado do Rio de Janeiro</p>
+    <p>Avenida Alberto Lamego, 712, Parque Califórnia, Campos dos Goytacazes – RJ</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var paginas=document.querySelectorAll('.pagina'),
+      links=document.querySelectorAll('nav a[data-p]'),
+      menu=document.getElementById('menu'),
+      hamb=document.getElementById('hamb'),
+      grupos=document.querySelectorAll('.sub-btn');
+  function mostrar(){
+    var id=(location.hash||'#home').slice(1);
+    if(!document.getElementById(id)) id='home';
+    paginas.forEach(function(p){p.classList.toggle('ativa',p.id===id)});
+    links.forEach(function(a){a.classList.toggle('ativo',a.dataset.p===id)});
+    grupos.forEach(function(g){
+      g.classList.toggle('ativo',g.dataset.pages.split(',').indexOf(id)>-1);
+      g.parentNode.classList.remove('aberto');
+    });
+    menu.classList.remove('aberto'); hamb.setAttribute('aria-expanded','false');
+    window.scrollTo(0,0);
+  }
+  hamb.addEventListener('click',function(){
+    var o=menu.classList.toggle('aberto'); hamb.setAttribute('aria-expanded',o);
+  });
+  grupos.forEach(function(g){
+    g.addEventListener('click',function(){
+      var abrir=!g.parentNode.classList.contains('aberto');
+      grupos.forEach(function(x){x.parentNode.classList.remove('aberto')});
+      if(abrir) g.parentNode.classList.add('aberto');
+    });
+  });
+  window.addEventListener('hashchange',mostrar);
+  mostrar();
+})();
+</script>
+</body>
+</html>
