@@ -93,11 +93,21 @@ footer a{color:#fff}
 .docs .nome{font-weight:700}
 .docs small{color:var(--suave)}
 
+/* Notícias e Instagram (página inicial) */
+.home-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:1.5rem;align-items:start}
+.box{background:#fff;border:1px solid var(--borda);border-top:4px solid var(--dourado);border-radius:12px;padding:1rem 1.1rem;box-shadow:0 4px 16px rgba(10,35,66,.06)}
+.box-topo{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin-bottom:.7rem;flex-wrap:wrap}
+.box-topo h2{margin:0;font-size:1.25rem}
+.box-topo a{font-weight:600;font-size:.9rem;text-decoration:none}
+.noticias-frame{width:100%;height:340px;border:0;display:block}
+.insta-frame{width:100%;height:520px;border:0;display:block;border-radius:8px}
+
 /* Tablet */
 @media (max-width:960px){
   nav a,.sub-btn{padding:.6rem .6rem;font-size:.88rem}
   .logo img{height:48px}.parceiros img{height:42px}
   .cols{grid-template-columns:1fr}
+  .home-grid{grid-template-columns:1fr}
 }
 /* Celular */
 @media (max-width:760px){
@@ -155,6 +165,7 @@ footer a{color:#fff}
     <div class="wrap">
       <ul>
         <li><a href="#home" data-p="home">Home</a></li>
+        <li><a href="#noticias" data-p="noticias">Notícias</a></li>
         <li><a href="#institucional" data-p="institucional">Institucional</a></li>
         <li><a href="#documentos" data-p="documentos">Documentos Institucionais</a></li>
         <li class="tem-sub">
@@ -190,6 +201,17 @@ footer a{color:#fff}
     <a class="btn" href="#gestao-portuaria">Conheça a Gestão Portuária</a>
     <a class="btn sec" href="#contato">Fale conosco</a>
   </div></div>
+  <section class="bloco"><div class="wrap home-grid">
+    <div class="box">
+      <div class="box-topo"><h2>Últimas notícias</h2><a href="#noticias">Ver todas →</a></div>
+      <!-- O conteúdo vem do arquivo noticias.html (edite lá) -->
+      <iframe class="noticias-frame" src="noticias.html?resumo=1" title="Últimas notícias" loading="lazy"></iframe>
+    </div>
+    <div class="box">
+      <div class="box-topo"><h2>Instagram</h2><a href="https://www.instagram.com/faeterjcampos/" target="_blank" rel="noopener">@faeterjcampos →</a></div>
+      <iframe class="insta-frame" src="https://www.instagram.com/faeterjcampos/embed" title="Instagram da FAETERJ Campos" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+    </div>
+  </div></section>
   <section class="bloco"><div class="wrap">
     <h2>Graduação</h2>
     <div class="grade">
@@ -224,6 +246,14 @@ footer a{color:#fff}
       <div class="card"><h3>TI e Apoio Acadêmico</h3><p>Edward Miranda Linhares Junior</p></div>
       <div class="card"><h3>Agente de Pessoal e de Patrimônio</h3><p>Jeanny Karolyne Pereira Ribeiro</p></div>
     </div>
+  </div></section>
+</div>
+
+<!-- NOTÍCIAS -->
+<div class="pagina" id="noticias">
+  <div class="titulo-pg"><div class="wrap"><h1>Notícias</h1></div></div>
+  <section class="bloco"><div class="wrap">
+    <iframe class="noticias-frame" src="noticias.html" title="Notícias da FAETERJ Campos" loading="lazy"></iframe>
   </div></section>
 </div>
 
@@ -456,6 +486,12 @@ footer a{color:#fff}
       var abrir=!g.parentNode.classList.contains('aberto');
       grupos.forEach(function(x){x.parentNode.classList.remove('aberto')});
       if(abrir) g.parentNode.classList.add('aberto');
+    });
+  });
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.tipo!=='noticias-altura') return;
+    document.querySelectorAll('.noticias-frame').forEach(function(f){
+      if(f.contentWindow===e.source) f.style.height=(e.data.altura+4)+'px';
     });
   });
   window.addEventListener('hashchange',mostrar);
