@@ -102,6 +102,44 @@ footer a{color:#fff}
 .noticias-frame{width:100%;height:340px;border:0;display:block}
 .insta-frame{width:100%;height:520px;border:0;display:block;border-radius:8px}
 
+/* Institucional: história e dados */
+.linha{position:relative;margin-top:1rem;padding-left:1.6rem;border-left:3px solid var(--roxo)}
+.marco{position:relative;margin-bottom:1.1rem}
+.marco::before{content:"";position:absolute;left:-2.1rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--dourado);border:3px solid #fff;box-shadow:0 0 0 2px var(--roxo)}
+.marco b{color:var(--roxo);font-size:1.05rem}
+.marco p{color:var(--suave);font-size:.95rem}
+.dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem;margin-top:1rem}
+.dados div{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:.7rem .9rem}
+.dados dt{font-size:.75rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.04em}
+.dados dd{font-size:.95rem;overflow-wrap:anywhere}
+
+/* Acordeões (Gestão Portuária) */
+.acc-tools{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
+.acc-tools button{background:#fff;color:var(--roxo-esc);border:2px solid var(--roxo);border-radius:8px;padding:.5rem 1rem;font-weight:700;font-family:inherit;cursor:pointer}
+.acc-tools button:hover{background:var(--roxo);color:#fff}
+.acc{background:#fff;border:1px solid var(--borda);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--roxo-esc);font-size:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--roxo);flex:none}
+.acc>summary:hover{background:#f3f1fa}
+.acc[open]>summary{background:var(--grad);color:#fff}
+.acc[open]>summary::after{content:"–";color:#fff}
+.acc-corpo{padding:1.1rem 1.2rem}
+.acc.sub{border-radius:8px;margin-bottom:.6rem}
+.acc.sub>summary{font-size:1rem;padding:.75rem 1rem}
+.acc.sub[open]>summary{background:#eceaf6;color:var(--roxo-esc)}
+.acc.sub[open]>summary::after{color:var(--roxo)}
+.res{font-weight:500;font-size:.85rem;color:var(--suave);margin-left:auto}
+.plista{padding:.4rem 1rem 0}
+.plista ul{list-style:none}
+.plista li{display:flex;justify-content:space-between;gap:.8rem;padding:.35rem 0;border-bottom:1px solid #eef0f6;font-size:.92rem}
+.plista li b{color:var(--roxo);white-space:nowrap}
+.plista .rod{margin:.8rem -1rem 0;padding:.8rem 1rem;background:#f3f1fa;font-size:.88rem;color:var(--suave)}
+.plista .rod strong{color:var(--marinho)}
+.lista{padding-left:1.2rem;color:var(--suave);font-size:.95rem}
+.lista li{margin-bottom:.3rem}
+.card .lista{margin-top:.4rem}
+
 /* Tablet */
 @media (max-width:960px){
   nav a,.sub-btn{padding:.6rem .6rem;font-size:.88rem}
@@ -215,7 +253,7 @@ footer a{color:#fff}
   <section class="bloco"><div class="wrap">
     <h2>Graduação</h2>
     <div class="grade">
-      <div class="card"><h3>Tecnólogo em Gestão Portuária</h3><p>6 períodos, 3.250 horas, com 4 certificações intermediárias e extensão do 2º ao 6º período.</p><p><a href="#gestao-portuaria">Saiba mais →</a></p></div>
+      <div class="card"><h3>Tecnólogo em Gestão Portuária</h3><p>6 períodos, 3.240 horas-aula (2.430 horas-relógio), com 4 certificações intermediárias e extensão do 2º ao 6º período.</p><p><a href="#gestao-portuaria">Saiba mais →</a></p></div>
     </div>
   </div></section>
   <section class="bloco"><div class="wrap">
@@ -231,11 +269,87 @@ footer a{color:#fff}
 <!-- INSTITUCIONAL -->
 <div class="pagina" id="institucional">
   <div class="titulo-pg"><div class="wrap"><h1>Institucional</h1></div></div>
+
   <section class="bloco"><div class="wrap">
-    <h2>A FAETERJ-Campos</h2>
-    <p>A FAETERJ-Campos integra a rede da FAETEC – Fundação de Apoio à Escola Técnica do Estado do Rio de Janeiro – e oferece educação superior tecnológica pública e gratuita em Campos dos Goytacazes, no Norte Fluminense.</p>
-    <div class="aviso" style="margin-top:1rem">Conteúdo a completar: história, missão, visão, valores, organograma e documentos institucionais.</div>
+    <h2>A FAETERJ Campos</h2>
+    <p>A FAETERJ Campos dos Goytacazes integra a rede da FAETEC – Fundação de Apoio à Escola Técnica do Estado do Rio de Janeiro – e oferece educação superior tecnológica pública e gratuita no Norte Fluminense, articulando formação profissional, fundamentos científicos e tecnológicos e compromisso social com o desenvolvimento regional.</p>
+    <dl class="dados">
+      <div><dt>Unidade</dt><dd>FAETERJ Campos dos Goytacazes</dd></div>
+      <div><dt>Mantenedora</dt><dd>Fundação de Apoio à Escola Técnica (FAETEC)</dd></div>
+      <div><dt>Credenciamento</dt><dd>Parecer CEE nº 49, publicado no Diário Oficial de 10 de dezembro de 2025</dd></div>
+      <div><dt>Endereço</dt><dd>Avenida Alberto Lamego, 712, Parque Califórnia, Campos dos Goytacazes – RJ, CEP 28016-812</dd></div>
+      <div><dt>E-mail da direção</dt><dd><a href="mailto:direcao@faeterj-cgo.faetec.rj.gov.br">direcao@faeterj-cgo.faetec.rj.gov.br</a></dd></div>
+      <div><dt>Site da FAETEC</dt><dd><a href="https://www.faetec.rj.gov.br" target="_blank" rel="noopener">www.faetec.rj.gov.br</a></dd></div>
+    </dl>
   </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Missão, visão e valores</h2>
+    <div class="grade">
+      <div class="card cert"><div class="etapa">Missão</div><h3>Missão</h3><p>Oferecer educação superior e qualificação profissional e tecnológica, pública, gratuita e de qualidade, acompanhando o avanço do conhecimento tecnológico e as novas formas de produção e distribuição de bens e serviços, com compromisso com a formação cidadã.</p></div>
+      <div class="card cert"><div class="etapa">Visão de futuro</div><h3>Visão</h3><p>Consolidar-se como instituição de referência em ensino superior tecnológico e pós-graduação na região, contribuindo para o desenvolvimento tecnológico e científico do Norte Fluminense e para sua relevância no cenário nacional, por meio da formação e qualificação de profissionais em diversas áreas do conhecimento.</p></div>
+    </div>
+    <div class="card cert" style="margin-top:1.1rem"><div class="etapa">Valores</div><h3>Valores</h3>
+      <p>A FAETERJ Campos adota os valores de sua mantenedora, a FAETEC:</p>
+      <ul class="lista"><li>Equidade de condições para ingresso e permanência na instituição;</li><li>Pluralidade de ideias e concepções educacionais;</li><li>Liberdade de aprender e continuar aprendendo;</li><li>Valorização do profissional da educação;</li><li>Gestão democrática.</li></ul>
+      <p style="margin-top:.6rem">Com isso, busca ofertar educação profissional tecnológica de qualidade, em todos os níveis e modalidades, formando e qualificando profissionais para os diversos setores da economia, com ênfase no desenvolvimento socioeconômico local e regional.</p>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Nossa história</h2>
+    <p>A educação superior da FAETEC tem raízes anteriores à própria Fundação, na tradição de formação de professores do Estado do Rio de Janeiro, incluindo a de Campos dos Goytacazes.</p>
+    <div class="linha">
+      <div class="marco"><b>1880</b><p>Criação da Escola Normal da Corte, origem do Instituto Superior de Educação do Rio de Janeiro (ISERJ).</p></div>
+      <div class="marco"><b>1894 · história local</b><p>Fundação da Escola Normal de Campos, em Campos dos Goytacazes, origem do Instituto Superior de Educação Professor Aldo Muylaert (ISEPAM), hoje parte do patrimônio educacional da rede FAETEC.</p></div>
+      <div class="marco"><b>1996</b><p>A Lei de Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996) abre novas perspectivas para a formação de profissionais da educação e a FAETEC amplia sua atuação nesse campo.</p></div>
+      <div class="marco"><b>1997 e 2002</b><p>A FAETEC é instituída pela Lei nº 2.735/97 e consolidada pela Lei nº 3.808/02. Do fim dos anos 1990 aos anos 2000, são implantados Institutos Superiores de Educação e Institutos Superiores de Tecnologia, levando o ensino superior público ao interior do Estado.</p></div>
+      <div class="marco"><b>2012</b><p>Reorganização das unidades de educação superior e adoção da denominação Faculdade de Educação Tecnológica do Estado do Rio de Janeiro (FAETERJ), formalizada pelo Decreto nº 43.915, de 29 de outubro de 2012, preservando a identidade histórica de instituições como o ISERJ e o ISEPAM.</p></div>
+      <div class="marco"><b>2025</b><p>Credenciamento da FAETERJ Campos dos Goytacazes e autorização do curso de Tecnologia em Gestão Portuária (Parecer CEE nº 49, D.O. de 10 de dezembro de 2025).</p></div>
+    </div>
+    <h3 style="margin-top:1.5rem">A FAETEC hoje</h3>
+    <div class="grade">
+      <div class="card"><div class="num">~50 mil</div><p>Estudantes atendidos</p></div>
+      <div class="card"><div class="num">120</div><p>Unidades em todo o Estado</p></div>
+      <div class="card"><div class="num">63</div><p>Municípios atendidos</p></div>
+    </div>
+    <p style="margin-top:1rem">A Fundação oferece cursos técnicos de nível médio, cursos superiores de tecnologia, educação continuada e qualificação profissional, com ensino híbrido e educação a distância, programas voltados a pessoas com deficiência, altas habilidades e necessidades educativas especiais, e projetos culturais, esportivos e artísticos.</p>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Estrutura da unidade</h2>
+    <div class="grade">
+      <div class="card"><h3>Salas de aula e laboratório</h3><p>Cinco salas de aula climatizadas e um laboratório de informática com 20 computadores, tela multimídia e técnico de informática de carreira.</p></div>
+      <div class="card"><h3>Miniauditório</h3><p>60 lugares, com computador e tela multimídia, para seminários, apresentações de trabalhos e eventos acadêmicos.</p></div>
+      <div class="card"><h3>Biblioteca</h3><p>Acervo de 211 títulos (453 livros), salas de estudo e computadores para pesquisa. Os estudantes também têm acesso à Biblioteca Virtual da FAETEC, parceria com a Pearson, com mais de 16 mil obras.</p></div>
+      <div class="card"><h3>Parcerias</h3><p>Acesso e colaboração com a Universidade Estadual do Norte Fluminense (UENF) e outras unidades da FAETEC na região, ampliando o uso de laboratórios e ambientes de pesquisa.</p></div>
+      <div class="card"><h3>Apoio à inclusão</h3><p>A Divisão de Diversidade e Inclusão Educacional (DIVIN) da FAETEC conta com assistentes sociais e psicólogos e com dois núcleos: SESOEDUC, voltado ao acesso a direitos sociais, e NEAPI, que oferece suporte pedagógico a estudantes com necessidades educacionais especiais.</p></div>
+      <div class="card"><h3>Convivência e apoio</h3><p>Áreas de convivência, secretaria acadêmica, sala de professores, coordenação pedagógica e Centro de Processamento de Dados (CPD).</p></div>
+    </div>
+  </div></section>
+
+  <section class="bloco"><div class="wrap">
+    <h2>Gestão acadêmica</h2>
+    <div class="grade">
+      <div class="card"><h3>Núcleo Docente Estruturante (NDE)</h3><p>Grupo de docentes responsável por elaborar, consolidar e atualizar o projeto pedagógico do curso (Resolução CONAES nº 1/2010).</p></div>
+      <div class="card"><h3>Colegiado de Curso</h3><p>Órgão colegiado que trata das questões do curso, com perfil mais administrativo.</p></div>
+      <div class="card"><h3>Corpo docente</h3><p>Professores concursados e contratados, com admissão por concurso público de provas e títulos pela FAETEC. <a href="#professores">Ver professores →</a></p></div>
+    </div>
+    <p style="margin-top:1rem"><a class="btn" href="#documentos">Documentos Institucionais</a></p>
+  </div></section>
+
+  <!-- ORGANOGRAMA: inclua aqui a imagem (ex.: imagens/organograma.png) quando estiver disponível. -->
+
+  <section class="bloco"><div class="wrap">
+    <h2>Gestão da FAETEC</h2>
+    <div class="grade">
+      <div class="card"><h3>Presidência da FAETEC</h3><p>Ricardo de Mattos Pereira Filho</p></div>
+      <div class="card"><h3>Vice-Presidência Educacional</h3><p>Felipe Huguenin</p></div>
+      <div class="card"><h3>Diretoria de Educação Superior</h3><p>Renata Bastos de Assunção</p></div>
+      <div class="card"><h3>Coordenação Acadêmica da Diretoria de Educação Superior</h3><p>Fabiane Silva de Aquino</p></div>
+    </div>
+  </div></section>
+
   <section class="bloco"><div class="wrap">
     <h2>Equipe</h2>
     <div class="grade">
@@ -245,6 +359,7 @@ footer a{color:#fff}
       <div class="card"><h3>Coordenador de Extensão e Pesquisa</h3><p>Tulio Queto de Souza Pinto</p></div>
       <div class="card"><h3>TI e Apoio Acadêmico</h3><p>Edward Miranda Linhares Junior</p></div>
       <div class="card"><h3>Agente de Pessoal e de Patrimônio</h3><p>Jeanny Karolyne Pereira Ribeiro</p></div>
+      <div class="card"><h3>Coordenação do Curso de Tecnologia em Gestão Portuária</h3><p>Tulio Queto de Souza Pinto</p></div>
     </div>
   </div></section>
 </div>
@@ -278,108 +393,110 @@ footer a{color:#fff}
 <div class="pagina" id="gestao-portuaria">
   <div class="hero"><div class="wrap">
     <h1>Curso Superior Tecnológico em Gestão Portuária</h1>
-    <p>Um Porto de Oportunidades: a resposta da FAETEC à transformação econômica do Norte Fluminense, impulsionada pelos complexos portuários e pela indústria de óleo e gás. Novo PPC: 6 períodos e 3.250 horas.</p>
+    <p>Um Porto de Oportunidades: a resposta da FAETEC à transformação econômica do Norte Fluminense, impulsionada pelos complexos portuários e pela indústria de óleo e gás. Novo PPC: 6 períodos e 3.240 horas-aula (2.430 horas-relógio).</p>
     <a class="btn" href="mailto:contato.faeterjcampos@gmail.com">Fale com a FAETERJ Campos</a>
   </div></div>
-
   <section class="bloco"><div class="wrap">
-    <h2>A Demanda Regional</h2>
-    <p>A região vive um crescimento acelerado com projetos de escala global, mas enfrenta escassez crítica de mão de obra qualificada.</p>
+    <div class="acc-tools">
+      <button type="button" data-acc="abrir">Expandir tudo</button>
+      <button type="button" data-acc="fechar">Recolher tudo</button>
+    </div>
+<details class="acc" open><summary>Dados gerais do curso</summary><div class="acc-corpo">
+<dl class="dados">
+<div><dt>Denominação</dt><dd>Tecnologia em Gestão Portuária</dd></div>
+<div><dt>Código do curso / matriz</dt><dd>TEC_CGO_GPO_01 / TEC_GPO_01</dd></div>
+<div><dt>Eixo tecnológico</dt><dd>Infraestrutura – Área Tecnológica: Operações de Transporte (CINE 1041G01)</dd></div>
+<div><dt>Modalidade</dt><dd>Presencial, com possibilidade de aulas híbridas e de aulas remotas síncronas, nos limites da legislação</dd></div>
+<div><dt>Turno e horário</dt><dd>Noturno, das 18h10 às 22h30</dd></div>
+<div><dt>Vagas</dt><dd>68 por ano (34 por semestre)</dd></div>
+<div><dt>Regime acadêmico</dt><dd>Por créditos, semestral; hora-aula de 45 minutos</dd></div>
+<div><dt>Duração</dt><dd>Mínima de 6 períodos e máxima de 12 períodos</dd></div>
+<div><dt>Autorização</dt><dd>Parecer CEE nº 49, D.O. de 10 de dezembro de 2025</dd></div>
+<div><dt>Base legal</dt><dd>Catálogo Nacional de Cursos Superiores de Tecnologia (Portaria MEC nº 514/2024), Resolução CNE/CP nº 29/2002 e Resolução CONFEA nº 1.073/2016</dd></div>
+<div><dt>Coordenação do curso</dt><dd>Tulio Queto de Souza Pinto</dd></div>
+<div><dt>Contato da coordenação</dt><dd><a href="mailto:coord.curso@faeterj-cgo.faetec.rj.gov.br">coord.curso@faeterj-cgo.faetec.rj.gov.br</a></dd></div>
+</dl></div></details>
+<details class="acc"><summary>Missão e objetivos</summary><div class="acc-corpo">
+<h3>Missão do curso</h3>
+<p>Promover a formação de profissionais capacitados para gerir operações portuárias, otimizar processos logísticos, aplicar soluções técnicas e atuar com eficiência, segurança e sustentabilidade.</p>
+<h3 style="margin-top:1rem">Objetivo geral</h3>
+<p>Formar profissionais capazes de gerir operações portuárias e aprimorar processos logísticos com eficiência.</p>
+<h3 style="margin-top:1rem">Objetivos específicos</h3>
+<ul class="lista"><li>Desenvolver raciocínio lógico aplicado à análise de dados, estatísticas, planilhas e estudos de desempenho operacional portuário.</li><li>Fortalecer habilidades de relacionamento e negociação para atuação em ambientes portuários e empresas prestadoras de serviços.</li><li>Construir visão estratégica para o uso eficiente de recursos, a identificação de pontos críticos e a modernização das operações portuárias.</li><li>Promover visão global das operações: modais de transporte, armazenagem, legislação alfandegária e práticas intermodais.</li><li>Capacitar para leitura, interpretação e comunicação em inglês, relevante nos processos logísticos e portuários.</li><li>Desenvolver a compreensão da cultura organizacional, estimulando postura ética, adaptação e atuação como agente de mudança.</li><li>Incentivar a solução de problemas, a antecipação de falhas e a tomada de decisão eficiente nas operações portuárias.</li><li>Consolidar competências para atuação técnica, tática e operacional em ambientes portuários, alinhadas às demandas do setor.</li></ul></div></details>
+<details class="acc"><summary>Perfil e competências do egresso</summary><div class="acc-corpo">
+<p>O egresso desenvolve competências técnicas e comportamentais para atuar na gestão das operações portuárias:</p>
+<ul class="lista"><li>Gerir operações portuárias com domínio técnico da movimentação de cargas, atracação, armazenagem e logística intermodal.</li><li>Analisar dados e indicadores operacionais, aplicando raciocínio lógico, estatística e ferramentas de gestão na tomada de decisão.</li><li>Planejar e otimizar processos logísticos, identificando pontos críticos e propondo melhorias.</li><li>Atuar com visão global das cadeias logísticas: modais, legislação alfandegária, armazenagem e ciclo origem–destino.</li><li>Comunicar-se com eficácia, incluindo a leitura de documentos técnicos em inglês e a interação com fornecedores e clientes internacionais.</li><li>Gerenciar equipes e relações interpessoais, negociando prazos e mediando conflitos entre setores portuários e empresas prestadoras de serviços.</li><li>Aplicar princípios éticos, ambientais e de segurança, garantindo conformidade normativa e sustentabilidade.</li><li>Atuar como agente de mudança, promovendo inovação, revisão de práticas e melhoria contínua.</li></ul>
+<h3 style="margin-top:1rem">Atribuições previstas no Catálogo Nacional</h3>
+<ul class="lista"><li>Planejar, coordenar e gerenciar a movimentação física e o fluxo de informações das operações portuárias e suas necessidades intermodais.</li><li>Gerenciar o transporte de passageiros para um fluxo otimizado do ciclo origem–destino.</li><li>Gerenciar estratégias de armazenagem, cálculo de fretes, planejamento de transbordos, tráfego de navios, rebocadores e ocupação de berços.</li><li>Administrar organizações portuárias, em funções estratégicas, administrativas e operacionais.</li><li>Gerenciar projetos ambientais e de recursos humanos.</li><li>Vistoriar, periciar, avaliar e emitir laudo e parecer técnico na área de atuação.</li></ul></div></details>
+<details class="acc"><summary>Demanda regional: por que Gestão Portuária?</summary><div class="acc-corpo"><p>A região vive um crescimento acelerado com projetos de escala global, mas enfrenta escassez crítica de mão de obra qualificada.</p>
     <div class="grade">
       <div class="card"><h3>Super Porto do Açu</h3><p>10 berços de atracação e capacidade para navios de 220.000 toneladas.</p></div>
       <div class="card"><h3>3+ Complexos</h3><p>Impacto direto dos portos do Açu, Macaé e Ponta Negra (RJ).</p></div>
       <div class="card"><h3>Centro de Energia</h3><p>Proximidade das bacias de petróleo de Campos, Santos e Espírito Santo.</p></div>
       <div class="card"><h3>A Lacuna</h3><p>Falta de profissionais com formação superior para gerenciar as novas operações portuárias.</p></div>
-    </div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
-    <h2>O curso em números</h2>
-    <div class="grade">
-      <div class="card"><div class="num">3.250 h</div><p>Carga horária total, incluindo 50 h de atividades acadêmico-científico-culturais (AACC)</p></div>
-      <div class="card"><div class="num">6</div><p>Períodos letivos, com 49 componentes curriculares</p></div>
-      <div class="card"><div class="num">4</div><p>Certificações intermediárias ao longo do curso</p></div>
-      <div class="card"><div class="num">380 h</div><p>Em cinco Projetos de Extensão</p></div>
-      <div class="card"><div class="num">200 h</div><p>De Inglês Instrumental, em cinco níveis</p></div>
-      <div class="card"><div class="num">5</div><p>Disciplinas eletivas de 60 h, com duas cursadas</p></div>
-    </div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
-    <h2>Matriz curricular</h2>
-    <p>Progressão da base instrumental à especialização portuária, com extensão e projetos integradores presentes do 1º ao 6º período.</p>
-    <div class="pgrid">
-      <article class="periodo"><header><strong>1º período</strong><span>460 h</span></header><ul><li><span>Matemática Aplicada</span><b>60 h</b></li><li><span>Transporte e Logística</span><b>60 h</b></li><li><span>Português Instrumental</span><b>60 h</b></li><li><span>Informática Instrumental</span><b>60 h</b></li><li><span>Metodologia da Pesquisa Científica</span><b>60 h</b></li><li><span>Estudos Socioeconômicos e Culturais da Região</span><b>60 h</b></li><li><span>Inglês Instrumental I</span><b>40 h</b></li><li><span>Projeto Integrador I</span><b>60 h</b></li></ul><div class="rod"><strong>Foco:</strong> base instrumental e primeira aproximação com transporte e logística<br><strong>Saída:</strong> sem certificação</div></article>
-      <article class="periodo"><header><strong>2º período</strong><span>460 h · 920 h acumuladas</span></header><ul><li><span>Direito Empresarial</span><b>60 h</b></li><li><span>Gestão de Pessoas</span><b>60 h</b></li><li><span>Gestão de Sistemas de Informação</span><b>60 h</b></li><li><span>Administração e Planejamento Estratégicos</span><b>60 h</b></li><li><span>Gestão Ambiental e Responsabilidade Social</span><b>60 h</b></li><li><span>Estatística Aplicada</span><b>60 h</b></li><li><span>Inglês Instrumental II</span><b>40 h</b></li><li><span>Projeto de Extensão I</span><b>60 h</b></li></ul><div class="rod"><strong>Foco:</strong> gestão, direito empresarial e tecnologia da informação<br><strong>Saída:</strong> certificação de Agente Administrativo</div></article>
-      <article class="periodo"><header><strong>3º período</strong><span>520 h · 1.440 h acumuladas</span></header><ul><li><span>Gestão da Logística de Transportes Multimodais</span><b>80 h</b></li><li><span>Sistemas de Armazenagem e Movimentação de Cargas</span><b>80 h</b></li><li><span>Planejamento e Administração de Cargas</span><b>60 h</b></li><li><span>Gestão da Qualidade</span><b>60 h</b></li><li><span>Matemática Financeira</span><b>60 h</b></li><li><span>Gestão da Cadeia de Suprimentos</span><b>60 h</b></li><li><span>Inglês Instrumental III</span><b>40 h</b></li><li><span>Projeto de Extensão II</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> logística de transportes, armazenagem, qualidade e cadeia de suprimentos<br><strong>Saída:</strong> certificação de Operador de Transportes Multimodais</div></article>
-      <article class="periodo"><header><strong>4º período</strong><span>520 h · 1.960 h acumuladas</span></header><ul><li><span>Sistemática do Comércio Exterior</span><b>80 h</b></li><li><span>Logística Internacional</span><b>60 h</b></li><li><span>Operação de Terminais e Armazéns</span><b>80 h</b></li><li><span>Gestão de Custos e Tributos Portuários</span><b>60 h</b></li><li><span>TI aplicada a Operações Portuárias</span><b>60 h</b></li><li><span>Inglês Instrumental IV</span><b>40 h</b></li><li><span>Eletiva I</span><b>60 h</b></li><li><span>Projeto de Extensão III</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> comércio exterior, terminais, custos e tributos portuários<br><strong>Saída:</strong> certificação de Assistente de Comércio Exterior</div></article>
-      <article class="periodo"><header><strong>5º período</strong><span>620 h · 2.580 h acumuladas</span></header><ul><li><span>Simulação em Operações Portuárias</span><b>80 h</b></li><li><span>Desenvolvimento de Projeto em Gestão Portuária</span><b>120 h</b></li><li><span>Legislação Portuária e Aduaneira</span><b>60 h</b></li><li><span>Organização e Estrutura Portuária</span><b>60 h</b></li><li><span>Empreendedorismo e Inovação</span><b>60 h</b></li><li><span>Saúde e Segurança no Trabalho</span><b>60 h</b></li><li><span>Inglês Instrumental V</span><b>40 h</b></li><li><span>Eletiva II</span><b>60 h</b></li><li><span>Projeto de Extensão IV</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> simulação, legislação, organização portuária e projeto em gestão<br><strong>Saída:</strong> certificação de Coordenador de Operações Portuárias</div></article>
-      <article class="periodo"><header><strong>6º período</strong><span>620 h · 3.200 h acumuladas</span></header><ul><li><span>Sistema Portuário Brasileiro</span><b>60 h</b></li><li><span>Desenvolvimento de Projeto em Atuação Portuária</span><b>120 h</b></li><li><span>Terminais Especializados</span><b>80 h</b></li><li><span>Fundamentos de Marketing Internacional</span><b>60 h</b></li><li><span>Terminais Offshore e Petróleo e Gás</span><b>80 h</b></li><li><span>Apoio de Operações Portuárias</span><b>80 h</b></li><li><span>Segurança Patrimonial</span><b>60 h</b></li><li><span>Projeto de Extensão V</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> sistema portuário, terminais especializados e offshore, apoio e segurança<br><strong>Saída:</strong> diploma de Tecnólogo em Gestão Portuária (3.200 h + 50 h de AACC = 3.250 h)</div></article>
-      
-    </div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
-    <h2>Certificações intermediárias</h2>
-    <p>Cada etapa reconhece uma formação parcial, até o diploma de tecnólogo ao final do 6º período.</p>
-    <div class="grade">
-      <div class="card cert"><div class="etapa">2º período · 920 h</div><h3>Agente Administrativo</h3><p>Base sólida em RH, finanças e logística.</p></div>
-      <div class="card cert"><div class="etapa">3º período · 1.440 h</div><h3>Operador de Transportes Multimodais</h3><p>Coordenação de embarque, transbordo e rotas.</p></div>
-      <div class="card cert"><div class="etapa">4º período · 1.960 h</div><h3>Assistente de Comércio Exterior</h3><p>Gestão de documentação de importação e exportação.</p></div>
-      <div class="card cert"><div class="etapa">5º período · 2.580 h</div><h3>Coordenador de Operações Portuárias</h3><p>Gestão estratégica e operacional de organizações portuárias.</p></div>
-    </div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
-    <h2>Extensão, projetos e eletivas</h2>
-    <div class="grade">
-      <div class="card"><h3>Prática integrada</h3><p>Projeto Integrador I: 60 h · Projetos de Extensão I a V: 380 h · Dois projetos de desenvolvimento: 120 h cada · Atividades acadêmico-científico-culturais: 50 h.</p></div>
-      <div class="card"><h3>Eletivas de 60 h</h3><div class="chips"><span>Logística Reversa e Ambiente</span><span>Gestão da Manutenção</span><span>Energias Alternativas</span><span>Língua Brasileira de Sinais</span><span>Tópicos Especiais em Gestão Portuária</span></div></div>
-    </div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
-    <h2>Eixos formativos</h2>
-    <div class="grade">
+    </div></div></details>
+<details class="acc"><summary>Estrutura e carga horária</summary><div class="acc-corpo">
+<div class="grade">
+<div class="card"><div class="num">6</div><p>Períodos letivos, com 49 componentes curriculares</p></div>
+<div class="card"><div class="num">3.200 h/a</div><p>Em disciplinas (2.400 horas-relógio)</p></div>
+<div class="card"><div class="num">40 h/a</div><p>De atividades acadêmico-científico-culturais (AACC)</p></div>
+<div class="card"><div class="num">2.430 h</div><p>Total do curso em horas-relógio (3.240 horas-aula)</p></div>
+<div class="card"><div class="num">380 h/a</div><p>Em cinco Projetos de Extensão (11,9% da carga das disciplinas)</p></div>
+<div class="card"><div class="num">200 h/a</div><p>De Inglês Instrumental, em cinco níveis</p></div>
+</div></div></details>
+<details class="acc"><summary>Matriz curricular</summary><div class="acc-corpo"><p>Progressão da base instrumental à especialização portuária, com projetos de extensão do 2º ao 6º período. Cargas em horas-aula (h/a, 45 minutos).</p><div style="margin-top:.8rem">
+<details class="acc sub"><summary>1º período <span class="res">460 h/a · 345 h relógio</span></summary><div class="acc-corpo plista"><ul><li><span>Matemática Aplicada</span><b>60 h</b></li><li><span>Transporte e Logística</span><b>60 h</b></li><li><span>Português Instrumental</span><b>60 h</b></li><li><span>Informática Instrumental</span><b>60 h</b></li><li><span>Metodologia da Pesquisa Científica</span><b>60 h</b></li><li><span>Estudos Socioeconômicos e Culturais da Região</span><b>60 h</b></li><li><span>Inglês Instrumental I</span><b>40 h</b></li><li><span>Projeto Integrador I</span><b>60 h</b></li></ul><div class="rod"><strong>Foco:</strong> base instrumental e primeira aproximação com transporte e logística<br><strong>Saída:</strong> sem certificação</div></div></details>
+<details class="acc sub"><summary>2º período <span class="res">460 h/a · 345 h relógio</span></summary><div class="acc-corpo plista"><ul><li><span>Direito Empresarial</span><b>60 h</b></li><li><span>Gestão de Pessoas</span><b>60 h</b></li><li><span>Gestão de Sistemas de Informação</span><b>60 h</b></li><li><span>Administração e Planejamento Estratégicos</span><b>60 h</b></li><li><span>Gestão Ambiental e Responsabilidade Social</span><b>60 h</b></li><li><span>Estatística Aplicada</span><b>60 h</b></li><li><span>Inglês Instrumental II</span><b>40 h</b></li><li><span>Projeto de Extensão I</span><b>60 h</b></li></ul><div class="rod"><strong>Foco:</strong> gestão, direito empresarial e tecnologia da informação<br><strong>Saída:</strong> certificação de Agente Administrativo</div></div></details>
+<details class="acc sub"><summary>3º período <span class="res">520 h/a · 390 h relógio</span></summary><div class="acc-corpo plista"><ul><li><span>Gestão da Logística de Transportes Multimodais</span><b>80 h</b></li><li><span>Sistemas de Armazenagem e Movimentação de Cargas</span><b>80 h</b></li><li><span>Planejamento e Administração de Cargas</span><b>60 h</b></li><li><span>Gestão da Qualidade</span><b>60 h</b></li><li><span>Matemática Financeira</span><b>60 h</b></li><li><span>Gestão da Cadeia de Suprimentos</span><b>60 h</b></li><li><span>Inglês Instrumental III</span><b>40 h</b></li><li><span>Projeto de Extensão II</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> logística de transportes, armazenagem, qualidade e cadeia de suprimentos<br><strong>Saída:</strong> certificação de Operador de Transportes Multimodais</div></div></details>
+<details class="acc sub"><summary>4º período <span class="res">520 h/a · 390 h relógio</span></summary><div class="acc-corpo plista"><ul><li><span>Sistemática do Comércio Exterior</span><b>80 h</b></li><li><span>Logística Internacional</span><b>60 h</b></li><li><span>Operação de Terminais e Armazéns</span><b>80 h</b></li><li><span>Gestão de Custos e Tributos Portuários</span><b>60 h</b></li><li><span>TI aplicada a Operações Portuárias</span><b>60 h</b></li><li><span>Inglês Instrumental IV</span><b>40 h</b></li><li><span>Eletiva I</span><b>60 h</b></li><li><span>Projeto de Extensão III</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> comércio exterior, terminais, custos e tributos portuários<br><strong>Saída:</strong> certificação de Assistente de Comércio Exterior</div></div></details>
+<details class="acc sub"><summary>5º período <span class="res">620 h/a · 465 h relógio</span></summary><div class="acc-corpo plista"><ul><li><span>Simulação em Operações Portuárias</span><b>80 h</b></li><li><span>Desenvolvimento de Projeto em Gestão Portuária</span><b>120 h</b></li><li><span>Legislação Portuária e Aduaneira</span><b>60 h</b></li><li><span>Organização e Estrutura Portuária</span><b>60 h</b></li><li><span>Empreendedorismo e Inovação</span><b>60 h</b></li><li><span>Saúde e Segurança no Trabalho</span><b>60 h</b></li><li><span>Inglês Instrumental V</span><b>40 h</b></li><li><span>Eletiva II</span><b>60 h</b></li><li><span>Projeto de Extensão IV</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> simulação, legislação, organização portuária e projeto em gestão<br><strong>Saída:</strong> certificação de Coordenador de Operações Portuárias</div></div></details>
+<details class="acc sub"><summary>6º período <span class="res">620 h/a · 465 h relógio</span></summary><div class="acc-corpo plista"><ul><li><span>Sistema Portuário Brasileiro</span><b>60 h</b></li><li><span>Desenvolvimento de Projeto em Atuação Portuária</span><b>120 h</b></li><li><span>Terminais Especializados</span><b>80 h</b></li><li><span>Fundamentos de Marketing Internacional</span><b>60 h</b></li><li><span>Terminais Offshore e Petróleo e Gás</span><b>80 h</b></li><li><span>Apoio de Operações Portuárias</span><b>80 h</b></li><li><span>Segurança Patrimonial</span><b>60 h</b></li><li><span>Projeto de Extensão V</span><b>80 h</b></li></ul><div class="rod"><strong>Foco:</strong> sistema portuário, terminais especializados e offshore, apoio e segurança<br><strong>Saída:</strong> diploma de Tecnólogo em Gestão Portuária (3.200 h/a em disciplinas + 40 h/a de AACC = 3.240 h/a)</div></div></details>
+</div></div></details>
+<details class="acc"><summary>Eixos formativos</summary><div class="acc-corpo"><div class="grade">
       <div class="card"><h3>Formação básica e instrumental</h3><p>Matemática Aplicada, Português e Informática Instrumentais, Metodologia da Pesquisa, Estatística Aplicada e Inglês I–V.</p></div>
       <div class="card"><h3>Gestão e negócios</h3><p>Gestão de Pessoas, Administração e Planejamento Estratégicos, Gestão da Qualidade, Matemática Financeira, Empreendedorismo e Inovação.</p></div>
       <div class="card"><h3>Logística e cadeia de suprimentos</h3><p>Transporte e Logística, Transportes Multimodais, Armazenagem e Movimentação de Cargas, Gestão da Cadeia de Suprimentos.</p></div>
       <div class="card"><h3>Comércio exterior e legislação</h3><p>Sistemática do Comércio Exterior, Logística Internacional, Legislação Portuária e Aduaneira, Marketing Internacional.</p></div>
       <div class="card"><h3>Operações e sistema portuário</h3><p>Operação de Terminais e Armazéns, Organização e Estrutura Portuária, Sistema Portuário Brasileiro, Terminais Especializados, Offshore.</p></div>
-    </div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
-    <h2>Qualificação e pós-graduação</h2>
-    <div class="grade">
+    </div></div></details>
+<details class="acc"><summary>Disciplinas eletivas, extensão e AACC</summary><div class="acc-corpo">
+<div class="grade">
+<div class="card"><h3>Disciplinas eletivas</h3><p>Cada estudante cursa uma eletiva no 4º e outra no 5º período (60 h/a cada), escolhidas entre:</p><div class="chips"><span>Logística Reversa e Ambiente</span><span>Gestão da Manutenção</span><span>Energias Alternativas</span><span>Libras</span><span>Tópicos Especiais em Gestão Portuária</span></div></div>
+<div class="card"><h3>Atividades extensionistas</h3><p>Projetos de Extensão 1 a 5, obrigatórios do 2º ao 6º período, conforme a Resolução nº 7/2018 da FAETEC, com mínimo de 10% da carga horária. Os estudantes identificam demandas da comunidade e planejam e executam ações com impacto positivo no desenvolvimento local, sob supervisão docente.</p></div>
+<div class="card"><h3>Atividades Acadêmico-Científico-Culturais</h3><p>40 h/a de atividades complementares realizadas ao longo do curso.</p></div>
+</div></div></details>
+<details class="acc"><summary>Certificações profissionais intermediárias</summary><div class="acc-corpo">
+<p>Ao final de cada semestre, exceto o primeiro (básico e introdutório), o estudante pode obter uma certificação, desde que aprovado em todas as disciplinas do semestre e do primeiro semestre. As certificações valem como qualificação específica no mercado de trabalho e no aproveitamento de competências em outras formações tecnológicas.</p>
+<div class="grade"><div class="card cert"><div class="etapa">Final do 2º período</div><h3>Agente Administrativo</h3><ul class="lista"><li>Executar rotinas administrativas em RH, finanças, logística e atendimento.</li><li>Tratar documentos e registros conforme procedimentos institucionais.</li><li>Atender fornecedores e clientes com informações precisas.</li><li>Apoiar processos internos, garantindo organização e fluxo operacional.</li></ul></div><div class="card cert"><div class="etapa">Final do 3º período</div><h3>Operador de Transportes Multimodais</h3><ul class="lista"><li>Aplicar modais de transporte de forma econômica e sustentável.</li><li>Controlar, programar e coordenar operações de transporte e transbordo.</li><li>Supervisionar armazenamento, movimentação de cargas e eficiência de equipamentos.</li><li>Elaborar documentação, definir rotas e monitorar condições de transporte.</li></ul></div><div class="card cert"><div class="etapa">Final do 4º período</div><h3>Assistente de Comércio Exterior</h3><ul class="lista"><li>Gerir documentação de importação e exportação conforme as normas vigentes.</li><li>Controlar embarques e acompanhar cargas após o desembaraço.</li><li>Analisar documentos de processos internacionais de peças e equipamentos.</li><li>Apoiar fluxos operacionais e administrativos do comércio exterior.</li></ul></div><div class="card cert"><div class="etapa">Final do 5º período</div><h3>Coordenador de Operações Portuárias</h3><ul class="lista"><li>Supervisionar o recebimento de cargas e o embarque de passageiros aquaviários.</li><li>Coordenar serviços de atracação, embarque, desembarque e distribuição.</li><li>Monitorar operações portuárias e a eficiência logística.</li><li>Elaborar documentos técnicos e apoiar a gestão estratégica e operacional.</li></ul></div></div></div></details>
+<details class="acc"><summary>Ingresso, integralização e modalidade</summary><div class="acc-corpo">
+<div class="grade">
+<div class="card"><h3>Formas de ingresso</h3><p>Processo seletivo público, regulamentado por edital e aberto a quem concluiu o ensino médio ou equivalente, com classificação conforme o número de vagas. Também é possível ingressar por transferência interna, transferência externa facultativa, transferência obrigatória ex-officio ou reingresso, com adaptações curriculares definidas pela coordenação. Não há transferência para o primeiro nem para os dois últimos períodos.</p></div>
+<div class="card"><h3>Integralização</h3><p>Duração mínima de 6 períodos e máxima de 12, conforme a Portaria nº 784/2022. O ensino presencial é a base do curso, com possibilidade de aulas híbridas (Portaria nº 2.117/2019).</p></div>
+<div class="card"><h3>Aulas remotas</h3><p>Quando houver aulas remotas, elas são síncronas, no horário regular, em plataforma acadêmica padronizada da FAETEC, e a decisão cabe à Coordenação do Curso, nos limites da legislação.</p></div>
+</div></div></details>
+<details class="acc"><summary>Avaliação do desempenho acadêmico</summary><div class="acc-corpo">
+<p>A avaliação é feita por disciplina, com notas de 0 a 10 e frequência mínima de 75%, por meio de provas, atividades práticas e outras formas previstas no plano de ensino, em avaliações somativas e formativas.</p>
+<div class="grade">
+<div class="card"><h3>P1 e P2</h3><p>Notas das duas fases de avaliação. A Média Parcial é (P1 + P2) ÷ 2.</p></div>
+<div class="card"><h3>Aprovação direta</h3><p>Média Parcial igual ou superior a 6,0, que passa a ser a Média Final.</p></div>
+<div class="card"><h3>Prova Final</h3><p>Para Média Parcial de 4,0 a menos de 6,0. A Média Final é [(P1 + P2) ÷ 2 + PF] ÷ 2, e a aprovação exige 6,0 ou mais.</p></div>
+<div class="card"><h3>Segunda chamada</h3><p>Em avaliações somativas, deve ser requerida na Secretaria Geral em até 48 horas, com justificativa. Nas formativas, a decisão é do docente.</p></div>
+</div></div></details>
+<details class="acc"><summary>Qualificação e pós-graduação</summary><div class="acc-corpo"><div class="grade">
       <div class="card"><h3>Cursos de qualificação</h3><p>Módulos de curta duração para demandas específicas dos portos. Temas possíveis, a validar:</p><div class="chips"><span>Operação de terminais e armazéns</span><span>Comércio exterior e despacho aduaneiro</span><span>Segurança patrimonial e proteção portuária</span><span>Saúde e segurança no trabalho portuário</span><span>Logística offshore, petróleo e gás</span><span>TI aplicada a operações portuárias</span></div></div>
       <div class="card"><h3>Pós-graduação na área portuária</h3><p>Especialização para egressos e profissionais do setor, com foco a ser definido conforme as demandas apresentadas.</p></div>
     </div>
     <div class="etapas">
       <div>Ouvir portos, terminais e operadores</div><div>Definir foco e carga horária</div><div>Ofertar cursos de qualificação</div><div>Estruturar a pós-graduação</div>
-    </div>
-  </div></section>
-
-  <section class="bloco"><div class="wrap">
-    <h2>Habilidades do Nosso Aluno</h2>
-    <div class="grade">
-      <div class="card"><h3>Raciocínio Lógico e Análise de Dados</h3><p>Planilhas, pesquisas e estatísticas para organizar dados e medir desempenho.</p></div>
-      <div class="card"><h3>Gestão de Pessoas e Relacionamento</h3><p>Negociação, gestão de conflitos e equipes motivadas.</p></div>
-      <div class="card"><h3>Visão Estratégica e Inovação</h3><p>Uso de recursos para atingir objetivos e contribuir para a modernização portuária.</p></div>
-      <div class="card"><h3>Visão Global e Intermodal</h3><p>Cadeia de transportes, armazenagem e legislação alfandegária.</p></div>
-      <div class="card"><h3>Inglês Instrumental</h3><p>Comunicação no cenário logístico global.</p></div>
-      <div class="card"><h3>Agente de Mudança e Ética</h3><p>Promoção da cultura organizacional e da inovação.</p></div>
-    </div>
-  </div></section>
-  <section class="bloco"><div class="wrap">
-    <h2>Oportunidades de Parceria</h2>
-    <p>Sua empresa pode participar da formação dos futuros líderes do setor portuário.</p>
+    </div></div></details>
+<details class="acc"><summary>Oportunidades de parceria</summary><div class="acc-corpo"><p>Sua empresa pode participar da formação dos futuros líderes do setor portuário.</p>
     <div class="grade">
       <div class="card"><h3>Talentos Qualificados</h3><p>Recrute alunos e egressos preparados para o setor.</p></div>
       <div class="card"><h3>Pesquisa e Extensão</h3><p>Projetos para desafios específicos da sua organização.</p></div>
       <div class="card"><h3>Capacitação</h3><p>Treinamentos customizados para sua equipe.</p></div>
       <div class="card"><h3>Crescimento Regional</h3><p>Fortalecimento do ecossistema portuário e logístico.</p></div>
-    </div>
+    </div></div></details>
+<details class="acc"><summary>Infraestrutura, biblioteca e apoio à inclusão</summary><div class="acc-corpo"><p>As salas de aula, o laboratório de informática, o miniauditório, a biblioteca física e virtual e o apoio à inclusão da unidade estão descritos na página <a href="#institucional">Institucional</a>.</p></div></details>
   </div></section>
 </div>
 
@@ -492,6 +609,12 @@ footer a{color:#fff}
     if(!e.data||e.data.tipo!=='noticias-altura') return;
     document.querySelectorAll('.noticias-frame').forEach(function(f){
       if(f.contentWindow===e.source) f.style.height=(e.data.altura+4)+'px';
+    });
+  });
+  document.querySelectorAll('[data-acc]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var abrir=b.dataset.acc==='abrir';
+      b.closest('.pagina').querySelectorAll('details.acc').forEach(function(d){d.open=abrir});
     });
   });
   window.addEventListener('hashchange',mostrar);
