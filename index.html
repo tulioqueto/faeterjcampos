@@ -6,7 +6,7 @@
 <title>FAETERJ-Campos – Faculdade de Educação Tecnológica do Estado do Rio de Janeiro</title>
 <style>
 :root{
-  --roxo:#4b2e83; --roxo-esc:#2e1f66; --marinho:#0a2342; --azul:#0b5fa5; --dourado:#f2a900;
+  --roxo:#4b2e83; --roxo-esc:#2e1f66; --marinho:#0a2342; --azul:#0b5fa5; --faetec:#006ca8;
   --bg:#f5f6fa; --card:#fff; --texto:#1c2233; --suave:#5b6478; --borda:#dfe3ee;
   --grad:linear-gradient(160deg,var(--roxo),var(--marinho));
 }
@@ -18,7 +18,7 @@ a{color:var(--azul)}
 .wrap{width:min(1120px,92%);margin-inline:auto}
 
 /* Cabeçalho: logos na mesma linha + menu */
-header.topo{background:#fff;border-bottom:4px solid var(--dourado);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(10,35,66,.1)}
+header.topo{background:#fff;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(10,35,66,.1)}
 .marca-linha{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
 .logo img{height:56px;width:auto}
 .parceiros{display:flex;align-items:center;gap:.9rem;margin-left:auto}
@@ -29,10 +29,10 @@ nav{background:var(--grad)}
 nav ul{list-style:none;display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
 nav a,.sub-btn{display:block;padding:.7rem .9rem;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;background:none;border:0;cursor:pointer;font-family:inherit;border-radius:6px}
 nav a:hover,.sub-btn:hover{background:rgba(255,255,255,.16)}
-nav a.ativo,.sub-btn.ativo{background:var(--dourado);color:var(--marinho)}
+nav a.ativo,.sub-btn.ativo{background:var(--faetec);color:#fff}
 .tem-sub{position:relative}
 .sub-btn::after{content:" ▾"}
-.sub{position:absolute;top:100%;left:0;min-width:280px;background:#fff;border:1px solid var(--borda);border-radius:8px;box-shadow:0 10px 24px rgba(10,35,66,.2);padding:.35rem;display:none;flex-direction:column;z-index:60}
+.sub{position:absolute;top:100%;left:0;min-width:280px;background:#fff;border:1px solid var(--borda);border-radius:0;box-shadow:0 10px 24px rgba(10,35,66,.2);padding:.35rem;display:none;flex-direction:column;z-index:60}
 .sub a{color:var(--marinho)}
 .sub a:hover{background:#eceaf6}
 .sub a.ativo{background:var(--roxo);color:#fff}
@@ -46,7 +46,7 @@ nav a.ativo,.sub-btn.ativo{background:var(--dourado);color:var(--marinho)}
 .hero{background:var(--grad);color:#fff;padding:4rem 0}
 .hero h1{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.15;max-width:760px}
 .hero p{max-width:680px;margin:1rem 0 1.5rem;opacity:.92;font-size:1.1rem}
-.btn{display:inline-block;background:var(--dourado);color:var(--marinho);padding:.75rem 1.3rem;border-radius:8px;font-weight:700;text-decoration:none}
+.btn{display:inline-block;background:var(--faetec);color:#fff;padding:.75rem 1.3rem;border-radius:8px;font-weight:700;text-decoration:none}
 .btn.sec{background:transparent;color:#fff;border:2px solid #fff;margin-left:.5rem}
 .titulo-pg{background:var(--grad);color:#fff;padding:2.2rem 0}
 .titulo-pg h1{font-size:clamp(1.5rem,3vw,2.1rem)}
@@ -54,12 +54,12 @@ section.bloco{padding:2.5rem 0}
 h2{color:var(--roxo-esc);margin-bottom:.8rem;font-size:1.5rem}
 h3{color:var(--marinho);margin-bottom:.35rem}
 .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-top:1rem}
-.card{background:var(--card);border:1px solid var(--borda);border-top:4px solid var(--roxo);border-radius:10px;padding:1.2rem}
+.card{background:var(--card);border:1px solid var(--borda);border-top:4px solid var(--roxo);border-radius:0;padding:1.2rem}
 .card p{color:var(--suave);font-size:.95rem}
 .num{font-size:2.2rem;font-weight:800;color:var(--roxo);line-height:1}
 .etapa{font-size:.75rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.05em}
-.aviso{background:#fff7e0;border-left:5px solid var(--dourado);padding:1rem 1.2rem;border-radius:6px;color:#5a4300}
-.mapa{border:0;width:100%;height:380px;border-radius:10px}
+.aviso{background:#e8f2f9;border:1px solid var(--borda);padding:1rem 1.2rem;border-radius:0;color:var(--marinho)}
+.mapa{border:0;width:100%;height:380px;border-radius:0}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 
 footer{background:var(--marinho);color:#cfd6e6;padding:2rem 0;margin-top:2rem;font-size:.9rem}
@@ -67,7 +67,7 @@ footer a{color:#fff}
 
 /* Novos componentes */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.1rem;margin-top:1rem}
-.periodo{background:#fff;border:1px solid var(--borda);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.periodo{background:#fff;border:1px solid var(--borda);border-radius:0;overflow:hidden;display:flex;flex-direction:column}
 .periodo header{background:var(--grad);color:#fff;padding:.7rem 1rem;display:flex;justify-content:space-between;align-items:baseline}
 .periodo header strong{font-size:1.1rem}
 .periodo ul{list-style:none;padding:.4rem 1rem}
@@ -75,41 +75,40 @@ footer a{color:#fff}
 .periodo li b{color:var(--roxo);white-space:nowrap}
 .periodo .rod{margin-top:auto;padding:.8rem 1rem;background:#f3f1fa;font-size:.88rem;color:var(--suave)}
 .periodo .rod strong{color:var(--marinho)}
-.cert{border-top-color:var(--dourado)}
+.cert{border-top:1px solid var(--borda)}
 .etapas{counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
-.etapas div{counter-increment:e;background:#fff;border:1px solid var(--borda);border-radius:10px;padding:1rem}
+.etapas div{counter-increment:e;background:#fff;border:1px solid var(--borda);border-radius:0;padding:1rem}
 .etapas div::before{content:"Etapa " counter(e);display:block;font-size:.75rem;font-weight:700;color:var(--azul);text-transform:uppercase;margin-bottom:.25rem}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .chips span{background:#eceaf6;color:var(--roxo-esc);border-radius:999px;padding:.25rem .75rem;font-size:.85rem}
-.emprod{width:min(560px,100%);height:auto;margin:0 auto 1rem;display:block;border-radius:14px;box-shadow:0 10px 28px rgba(10,35,66,.18)}
+.emprod{width:min(560px,100%);height:auto;margin:0 auto 1rem;display:block;border-radius:0;box-shadow:0 10px 28px rgba(10,35,66,.18)}
 .centro{text-align:center}
-.selo{display:inline-block;background:#fff7e0;border:1px solid var(--dourado);color:#5a4300;border-radius:999px;padding:.35rem 1rem;font-weight:700;font-size:.9rem;margin-bottom:.8rem}
+.selo{display:inline-block;background:#e8f2f9;border:1px solid var(--borda);color:var(--marinho);border-radius:999px;padding:.35rem 1rem;font-weight:700;font-size:.9rem;margin-bottom:.8rem}
 
 /* Documentos institucionais */
 .docs{list-style:none;display:grid;gap:.7rem;margin-top:1rem}
-.docs a{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--roxo);border-radius:10px;padding:.85rem 1rem;text-decoration:none;color:var(--marinho)}
-.docs a:hover{border-left-color:var(--dourado);box-shadow:0 4px 14px rgba(10,35,66,.1)}
-.docs .tipo{grid-row:span 2;background:var(--grad);color:#fff;border-radius:8px;padding:.45rem .6rem;font-size:.75rem;font-weight:800;letter-spacing:.04em}
-.docs .nome{font-weight:700}
-.docs small{color:var(--suave)}
+.docs a{display:block;background:#fff;border:1px solid var(--borda);border-radius:0;padding:.85rem 1rem;text-decoration:none;color:var(--marinho)}
+.docs a:hover{box-shadow:0 4px 14px rgba(10,35,66,.1)}
+.docs .nome{font-weight:700;display:block}
+.docs small{color:var(--suave);display:block}
 
 /* Notícias e Instagram (página inicial) */
 .home-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:1.5rem;align-items:start}
-.box{background:#fff;border:1px solid var(--borda);border-top:4px solid var(--dourado);border-radius:12px;padding:1rem 1.1rem;box-shadow:0 4px 16px rgba(10,35,66,.06)}
+.box{background:#fff;border:1px solid var(--borda);border-radius:0;padding:1rem 1.1rem;box-shadow:0 4px 16px rgba(10,35,66,.06)}
 .box-topo{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;margin-bottom:.7rem;flex-wrap:wrap}
 .box-topo h2{margin:0;font-size:1.25rem}
 .box-topo a{font-weight:600;font-size:.9rem;text-decoration:none}
 .noticias-frame{width:100%;height:340px;border:0;display:block}
-.insta-frame{width:100%;height:520px;border:0;display:block;border-radius:8px}
+.insta-frame{width:100%;height:520px;border:0;display:block;border-radius:0}
 
 /* Institucional: história e dados */
 .linha{position:relative;margin-top:1rem;padding-left:1.6rem;border-left:3px solid var(--roxo)}
 .marco{position:relative;margin-bottom:1.1rem}
-.marco::before{content:"";position:absolute;left:-2.1rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--dourado);border:3px solid #fff;box-shadow:0 0 0 2px var(--roxo)}
+.marco::before{content:"";position:absolute;left:-2.1rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--faetec);border:3px solid #fff;box-shadow:0 0 0 2px var(--roxo)}
 .marco b{color:var(--roxo);font-size:1.05rem}
 .marco p{color:var(--suave);font-size:.95rem}
 .dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem;margin-top:1rem}
-.dados div{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:.7rem .9rem}
+.dados div{background:#fff;border:1px solid var(--borda);border-radius:0;padding:.7rem .9rem}
 .dados dt{font-size:.75rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.04em}
 .dados dd{font-size:.95rem;overflow-wrap:anywhere}
 
@@ -117,7 +116,7 @@ footer a{color:#fff}
 .acc-tools{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
 .acc-tools button{background:#fff;color:var(--roxo-esc);border:2px solid var(--roxo);border-radius:8px;padding:.5rem 1rem;font-weight:700;font-family:inherit;cursor:pointer}
 .acc-tools button:hover{background:var(--roxo);color:#fff}
-.acc{background:#fff;border:1px solid var(--borda);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.acc{background:#fff;border:1px solid var(--borda);border-radius:0;margin-bottom:.8rem;overflow:hidden}
 .acc>summary{list-style:none;cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--roxo-esc);font-size:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .acc>summary::-webkit-details-marker{display:none}
 .acc>summary::after{content:"+";font-size:1.6rem;line-height:1;color:var(--roxo);flex:none}
@@ -125,7 +124,7 @@ footer a{color:#fff}
 .acc[open]>summary{background:var(--grad);color:#fff}
 .acc[open]>summary::after{content:"–";color:#fff}
 .acc-corpo{padding:1.1rem 1.2rem}
-.acc.sub{border-radius:8px;margin-bottom:.6rem}
+.acc.sub{border-radius:0;margin-bottom:.6rem}
 .acc.sub>summary{font-size:1rem;padding:.75rem 1rem}
 .acc.sub[open]>summary{background:#eceaf6;color:var(--roxo-esc)}
 .acc.sub[open]>summary::after{color:var(--roxo)}
@@ -152,12 +151,12 @@ footer a{color:#fff}
   .hamb{display:block}
   .logo img{height:40px}.parceiros{gap:.5rem}.parceiros img{height:34px}
   .ph{min-width:64px;height:34px;font-size:.62rem;padding:0 .4rem}
-  nav{position:absolute;left:0;right:0;top:100%;display:none;max-height:75vh;overflow:auto;border-bottom:4px solid var(--dourado)}
+  nav{position:absolute;left:0;right:0;top:100%;display:none;max-height:75vh;overflow:auto;border-bottom:1px solid rgba(255,255,255,.25)}
   nav.aberto{display:block}
   nav ul{flex-direction:column;align-items:stretch;padding:.5rem 0}
   nav a,.sub-btn{width:100%;text-align:left}
-  .sub{position:static;display:none;box-shadow:none;border:0;border-left:3px solid var(--dourado);border-radius:0;margin-left:.8rem;background:transparent;padding:0}
-  .sub a{color:#fff}.sub a:hover{background:rgba(255,255,255,.16)}.sub a.ativo{background:var(--dourado);color:var(--marinho)}
+  .sub{position:static;display:none;box-shadow:none;border:0;border-left:3px solid rgba(255,255,255,.35);border-radius:0;margin-left:.8rem;background:transparent;padding:0}
+  .sub a{color:#fff}.sub a:hover{background:rgba(255,255,255,.16)}.sub a.ativo{background:var(--faetec);color:#fff}
   .tem-sub:hover .sub{display:none}
   .tem-sub.aberto .sub{display:flex}
   .btn.sec{margin:.6rem 0 0}
@@ -171,16 +170,16 @@ footer a{color:#fff}
   <symbol id="emprod" viewBox="0 0 600 340">
     <defs>
       <linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b2e83"/><stop offset="1" stop-color="#0a2342"/></linearGradient>
-      <pattern id="lis" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="40" fill="#f2a900"/><rect x="20" width="20" height="40" fill="#0a2342"/></pattern>
+      <pattern id="lis" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="40" fill="#006ca8"/><rect x="20" width="20" height="40" fill="#0a2342"/></pattern>
     </defs>
-    <rect width="600" height="340" rx="18" fill="url(#gf)"/>
-    <circle cx="500" cy="70" r="34" fill="#f2a900" opacity=".9"/>
+    <rect width="600" height="340" rx="0" fill="url(#gf)"/>
+    <circle cx="500" cy="70" r="34" fill="#006ca8"/>
     <path d="M0 270 Q150 245 300 270 T600 270 V340 H0Z" fill="#0b5fa5" opacity=".55"/>
     <path d="M0 295 Q150 270 300 295 T600 295 V340 H0Z" fill="#0a2342" opacity=".7"/>
-    <g fill="#f2a900"><rect x="90" y="70" width="12" height="190"/><rect x="40" y="70" width="230" height="12"/><rect x="250" y="82" width="4" height="60" fill="#fff"/><rect x="232" y="140" width="40" height="26" fill="#fff"/></g>
-    <g stroke="#f2a900" stroke-width="3"><path d="M96 70 L50 70 M96 70 L180 70"/><path d="M96 82 L150 70 M96 120 L146 70 M96 160 L140 70" opacity=".6"/></g>
+    <g fill="#fff"><rect x="90" y="70" width="12" height="190"/><rect x="40" y="70" width="230" height="12"/><rect x="250" y="82" width="4" height="60" fill="#fff"/><rect x="232" y="140" width="40" height="26" fill="#fff"/></g>
+    <g stroke="#fff" stroke-width="3"><path d="M96 70 L50 70 M96 70 L180 70"/><path d="M96 82 L150 70 M96 120 L146 70 M96 160 L140 70" opacity=".6"/></g>
     <rect x="70" y="250" width="70" height="12" fill="#fff" opacity=".8"/>
-    <rect x="330" y="205" width="70" height="42" fill="#e8553d"/><rect x="402" y="205" width="70" height="42" fill="#f2a900"/><rect x="366" y="162" width="70" height="42" fill="#fff"/>
+    <rect x="330" y="205" width="70" height="42" fill="#e8553d"/><rect x="402" y="205" width="70" height="42" fill="#006ca8"/><rect x="366" y="162" width="70" height="42" fill="#fff"/>
     <g stroke="#0a2342" stroke-width="2" opacity=".5"><path d="M345 205v42M360 205v42M417 205v42M432 205v42M381 162v42M396 162v42"/></g>
     <rect x="0" y="0" width="600" height="14" fill="url(#lis)"/>
     <rect x="0" y="326" width="600" height="14" fill="url(#lis)"/>
@@ -366,16 +365,16 @@ footer a{color:#fff}
   <section class="bloco"><div class="wrap">
     <h2>Documentos Institucionais da FAETERJ - Campos dos Goytacazes</h2>
     <ul class="docs">
-      <li><a href="https://drive.google.com/file/d/1a0T2HVTNr1lRIlLewSILQ2dg13eEnGZS/view?usp=sharing" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">Regimento Interno Faeterj Campos</span><small>Publicado e Validado em Outubro de 2026</small></a></li>
-      <li><a href="https://drive.google.com/file/d/1Ip8_bDXNPn9w5g2JBtBdlVUTLdwGNiJj/view?usp=sharing" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">PDI FAETERJ Campos 2026-2028</span><small>Publicado Junho de 2022 e Implementado em Janeiro de 2026</small></a></li>
-      <li><a href="https://drive.google.com/file/d/1Cy2bJaWjfvc_xBw5NHHJ02064N4OO7gt/view?usp=sharing" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">Plano de Gestão da Faeterj - Campos dos Goytacazes / Triênio: 2026-2028</span><small>Validado em Fevereiro de 2026</small></a></li>
+      <li><a href="https://drive.google.com/file/d/1a0T2HVTNr1lRIlLewSILQ2dg13eEnGZS/view?usp=sharing" target="_blank" rel="noopener"><span class="nome">Regimento Interno Faeterj Campos</span><small>Publicado e Validado em Outubro de 2026</small></a></li>
+      <li><a href="https://drive.google.com/file/d/1Ip8_bDXNPn9w5g2JBtBdlVUTLdwGNiJj/view?usp=sharing" target="_blank" rel="noopener"><span class="nome">PDI FAETERJ Campos 2026-2028</span><small>Publicado Junho de 2022 e Implementado em Janeiro de 2026</small></a></li>
+      <li><a href="https://drive.google.com/file/d/1Cy2bJaWjfvc_xBw5NHHJ02064N4OO7gt/view?usp=sharing" target="_blank" rel="noopener"><span class="nome">Plano de Gestão da Faeterj - Campos dos Goytacazes / Triênio: 2026-2028</span><small>Validado em Fevereiro de 2026</small></a></li>
     </ul>
   </div></section>
   <section class="bloco"><div class="wrap">
     <h2>Graduação em Tecnologia em Gestão Portuária</h2>
     <ul class="docs">
-      <li><a href="https://drive.google.com/file/d/1oxMvLPaORBmQmHLaCV1karpDnfRIWIud/view?usp=sharing" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">Projeto Pedagógico de Curso de Tecnologia em Gestão Portuária</span><small>2027.1 - atual</small></a></li>
-      <li><a href="https://drive.google.com/file/d/1ONnb1Hng1XsCep5X7i79uvolRm6jG2z2/view?usp=sharing" target="_blank" rel="noopener"><span class="tipo">PDF</span><span class="nome">Projeto Pedagógico de Curso de Tecnologia em Gestão Portuária - Matriz Antiga</span><small>2026.1 á 2026.2</small></a></li>
+      <li><a href="https://drive.google.com/file/d/1oxMvLPaORBmQmHLaCV1karpDnfRIWIud/view?usp=sharing" target="_blank" rel="noopener"><span class="nome">Projeto Pedagógico de Curso de Tecnologia em Gestão Portuária</span><small>2027.1 - atual</small></a></li>
+      <li><a href="https://drive.google.com/file/d/1ONnb1Hng1XsCep5X7i79uvolRm6jG2z2/view?usp=sharing" target="_blank" rel="noopener"><span class="nome">Projeto Pedagógico de Curso de Tecnologia em Gestão Portuária - Matriz Antiga</span><small>2026.1 á 2026.2</small></a></li>
     </ul>
   </div></section>
 </div>

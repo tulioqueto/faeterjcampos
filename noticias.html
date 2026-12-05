@@ -6,35 +6,39 @@
 <title>Notícias – FAETERJ Campos</title>
 <!--
   ARQUIVO DE NOTÍCIAS – é aqui que você atualiza as notícias do site.
-  O index.html carrega este arquivo na página inicial (as 3 mais recentes) e na aba "Notícias" (todas).
+  O index.html carrega este arquivo na página inicial (as 2 mais recentes) e na aba "Notícias" (todas),
+  em grade de 2 colunas (1 coluna no celular).
 
   COMO INCLUIR UMA NOTÍCIA
   1) Copie um bloco <article class="noticia"> ... </article> da lista abaixo.
   2) Cole logo no INÍCIO da lista (a primeira da lista é a mais recente).
-  3) Altere data, título, resumo e o link de "Leia mais" (pode apontar para uma página, um PDF ou uma publicação do Instagram).
-  4) Imagem é opcional: coloque o arquivo em imagens/noticias/ e use o bloco <img> comentado dentro da notícia.
+  3) Altere a imagem, a data, o título, o resumo e o link de "Leia mais"
+     (pode apontar para uma página, um PDF ou uma publicação do Instagram).
+  4) FOTO: padrão do Instagram, quadrada (1:1, por exemplo 1080 x 1080 px).
+     Salve em imagens/noticias/ e ajuste o caminho em src. Enquanto a foto não existir, aparece um quadrado cinza.
+     Para usar o formato vertical do Instagram (4:5), troque "aspect-ratio:1/1" por "aspect-ratio:4/5" na classe .foto.
   Para apagar uma notícia, remova o bloco <article> inteiro.
 -->
 <style>
-:root{--roxo:#4b2e83;--roxo-esc:#2e1f66;--marinho:#0a2342;--azul:#0b5fa5;--dourado:#f2a900;--texto:#1c2233;--suave:#5b6478;--borda:#dfe3ee;--grad:linear-gradient(160deg,var(--roxo),var(--marinho))}
+:root{--marinho:#0a2342;--faetec:#006ca8;--texto:#1c2233;--suave:#5b6478;--borda:#dfe3ee}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);line-height:1.55;background:transparent;padding:2px}
 .solo{background:#f5f6fa;padding:1.5rem min(4%,2rem)}
-.solo-titulo{display:none;color:var(--roxo-esc);margin-bottom:1rem}
+.solo-titulo{display:none;color:var(--marinho);margin-bottom:1rem}
 .solo .solo-titulo{display:block}
-.lista{display:grid;gap:.9rem}
-.noticia{display:grid;grid-template-columns:auto 1fr;gap:1rem;background:#fff;border:1px solid var(--borda);border-left:5px solid var(--roxo);border-radius:10px;padding:1rem}
-.noticia:hover{border-left-color:var(--dourado);box-shadow:0 4px 14px rgba(10,35,66,.1)}
-.noticia img{width:140px;height:100px;object-fit:cover;border-radius:8px}
-.noticia:not(:has(img)){grid-template-columns:1fr}
-.noticia time{font-size:.78rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.05em}
-.noticia h3{color:var(--marinho);font-size:1.05rem;margin:.1rem 0 .3rem}
-.noticia p{color:var(--suave);font-size:.93rem}
-.noticia a{display:inline-block;margin-top:.4rem;color:var(--azul);font-weight:600;font-size:.9rem;text-decoration:none}
-.noticia a:hover{text-decoration:underline}
-/* modo resumo (página inicial): só as 3 mais recentes */
-.resumo .noticia:nth-child(n+4){display:none}
-@media (max-width:560px){.noticia{grid-template-columns:1fr}.noticia img{width:100%;height:150px}}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.noticia{display:flex;flex-direction:column;background:#fff;border:1px solid var(--borda);border-radius:0}
+.foto{aspect-ratio:1/1;width:100%;background:#e9ecf3;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.texto{padding:.8rem .9rem 1rem;display:flex;flex-direction:column;flex:1}
+.texto time{font-size:.78rem;font-weight:700;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.texto h3{color:var(--marinho);font-size:1.05rem;margin:.1rem 0 .3rem}
+.texto p{color:var(--suave);font-size:.93rem}
+.texto a{margin-top:auto;padding-top:.5rem;color:var(--faetec);font-weight:600;font-size:.9rem;text-decoration:none}
+.texto a:hover{text-decoration:underline}
+/* modo resumo (página inicial): só as 2 mais recentes */
+.resumo .noticia:nth-child(n+3){display:none}
+@media (max-width:560px){.lista{grid-template-columns:1fr}.resumo .noticia:nth-child(n+2){display:none}}
 </style>
 </head>
 <body>
@@ -44,8 +48,8 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);line-heig
   <!-- ===== COMECE A LISTA AQUI (mais recente primeiro) ===== -->
 
   <article class="noticia">
-    <!-- <img src="imagens/noticias/noticia-1.jpg" alt="Descrição da imagem"> -->
-    <div>
+    <div class="foto"><img src="imagens/noticias/Captura de tela 2026-12-05 142520.png" alt="Descrição da foto" onerror="this.style.display='none'"></div>
+    <div class="texto">
       <time>04 de Dezembro de 2026</time>
       <h3>Vestibular 2027.1</h3>
       <p>A FAETEC abriu processo seletivo para os cursos de médio, técnico e superior. Não perca a oportunidade de cursar Tecnologia em Gestão Portuária</p>
@@ -54,7 +58,8 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);line-heig
   </article>
 
   <article class="noticia">
-    <div>
+    <div class="foto"><img src="imagens/noticias/noticia-2.jpg" alt="Descrição da foto" onerror="this.style.display='none'"></div>
+    <div class="texto">
       <time>Data da publicação</time>
       <h3>Título da notícia 2</h3>
       <p>Resumo da notícia em até duas ou três linhas.</p>
@@ -63,9 +68,20 @@ body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);line-heig
   </article>
 
   <article class="noticia">
-    <div>
+    <div class="foto"><img src="imagens/noticias/noticia-3.jpg" alt="Descrição da foto" onerror="this.style.display='none'"></div>
+    <div class="texto">
       <time>Data da publicação</time>
       <h3>Título da notícia 3</h3>
+      <p>Resumo da notícia em até duas ou três linhas.</p>
+      <a href="#" target="_blank" rel="noopener">Leia mais →</a>
+    </div>
+  </article>
+
+  <article class="noticia">
+    <div class="foto"><img src="imagens/noticias/noticia-4.jpg" alt="Descrição da foto" onerror="this.style.display='none'"></div>
+    <div class="texto">
+      <time>Data da publicação</time>
+      <h3>Título da notícia 4</h3>
       <p>Resumo da notícia em até duas ou três linhas.</p>
       <a href="#" target="_blank" rel="noopener">Leia mais →</a>
     </div>
